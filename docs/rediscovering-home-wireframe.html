@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Rediscovering Home | Collection wireframe</title>
+  <style>
+    :root {
+      --wf-canvas: #fafafa;
+      --wf-surface: #ffffff;
+      --wf-border: #d2d2d7;
+      --wf-border-soft: #e5e5e7;
+      --wf-fill: #f5f5f7;
+      --wf-text: #1d1d1f;
+      --wf-text-muted: #86868b;
+      --wf-text-faint: #c7c7cc;
+      --wf-radius: 10px;
+      --wf-radius-sm: 6px;
+      --wf-pad: 20px;
+      --wf-gap: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Helvetica Neue", system-ui, sans-serif;
+      background: var(--wf-canvas);
+      color: var(--wf-text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 40px 24px;
+    }
+
+    .wf-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--wf-gap);
+    }
+
+
+    body { padding: 0; }
+    .wf-page { max-width: 1176px; padding: 0 clamp(16px, 4vw, 54px); gap: 0; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; font-weight: 600; }
+    h1 { font-size: clamp(36px, 5.1vw, 66px); letter-spacing: -.055em; }
+    h2 { font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.045em; }
+    h3 { font-size: 18px; letter-spacing: -.025em; }
+    a { color: inherit; text-underline-offset: .19em; }
+    :focus-visible { outline: 2px solid var(--wf-text); outline-offset: 3px; }
+    [id] { scroll-margin-top: 18px; }
+    .skip { position: absolute; left: 8px; top: -100px; }
+    .skip:focus { top: 8px; z-index: 2; padding: 10px; background: var(--wf-surface); }
+    .wf-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .release { padding: 9px 16px; background: var(--wf-fill); border-bottom: 1px solid var(--wf-border); text-align: center; font-size: 12px; }
+    .masthead, .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .masthead { min-height: 64px; border-bottom: 1px solid var(--wf-border); }
+    .signature { font-weight: 600; font-size: 20px; letter-spacing: -.045em; text-decoration: none; }
+    .masthead nav { display: flex; align-items: center; gap: clamp(10px, 2.5vw, 28px); font-size: 13px; }
+    .masthead nav a { padding-block: 10px; }
+    main { padding-top: 24px; }
+    .hero, .print-intro, .art-card, .delivery { background: var(--wf-surface); border: 1px solid var(--wf-border); border-radius: var(--wf-radius); }
+    .hero, .print-intro { display: grid; grid-template-columns: 1fr 1.12fr; overflow: hidden; }
+    .intro-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(22px, 3.6vw, 46px); gap: 16px; }
+    .intro-copy p { max-width: 40ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .wf-btn, button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--wf-surface); border: 1px solid var(--wf-border); border-radius: var(--wf-radius-sm); padding: 9px 13px; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; color: var(--wf-text); }
+    .wf-btn:hover, button:hover { border-color: var(--wf-text); }
+    .actions a::after { content: "↓"; }
+    .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: var(--wf-fill); }
+    .wf-media figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 11px; line-height: 1.35; }
+    .hero-photo, .print-photo { min-height: 268px; border-left: 1px solid var(--wf-border-soft); }
+    /* Simple outlines indicate the intended photographs and artwork proportions. */
+    .studio { display: flex; align-items: end; justify-content: center; gap: 3%; width: 82%; height: 135px; border-bottom: 1px solid var(--wf-text-muted); }
+    .panel, .paper { display: block; background: var(--wf-surface); border: 1px solid var(--wf-text-muted); position: relative; }
+    .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid var(--wf-border); inset: 4px; background: var(--wf-fill); }
+    .studio .panel:nth-child(1) { height: 65%; aspect-ratio: 5/4; }
+    .studio .panel:nth-child(2) { height: 92%; aspect-ratio: 4/5; }
+    .studio .panel:nth-child(3) { height: 55%; aspect-ratio: 4/5; }
+    .gallery { padding-top: clamp(34px, 5vw, 64px); }
+    .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .gallery-head .wf-label, .delivery .wf-label { margin-bottom: 8px; }
+    .gallery-head p { margin-top: 8px; }
+    .tally { white-space: nowrap; font-size: 13px; }
+    .art-grid { display: grid; list-style: none; padding: 0; margin: 0; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .art-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+    .art-card .wf-media { aspect-ratio: 1.85; border-bottom: 1px solid var(--wf-border-soft); }
+    .art-card .panel, .art-card .paper { height: 76%; aspect-ratio: 4/5; }
+    .art-card .landscape { aspect-ratio: 5/4; }
+    .art-card .square { aspect-ratio: 1; }
+    .art-card .paper::after, .wall .paper::after { inset: 8%; }
+    .state { position: absolute; top: 10px; left: 10px; padding: 2px 9px; border-radius: 3px; background: var(--wf-surface); border: 1px solid var(--wf-text); font-size: 12px; font-weight: 600; }
+    .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 5px; padding: 16px; }
+    .location { font-size: 13px; }
+    .card-bottom { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 10px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; font-size: 13px; }
+    .card-bottom button { padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; border: none; }
+    .sold-note { font-size: 13px; padding-block: 5px; }
+    .print-intro { margin-bottom: 18px; }
+    .print-intro .intro-copy { gap: 12px; }
+    .wall { width: 76%; height: 164px; position: relative; display: grid; justify-items: center; }
+    .wall .paper { width: 76px; height: 98px; }
+    .bench { position: absolute; bottom: 0; width: 70%; height: 28px; border: 1px solid var(--wf-text-muted); border-bottom: none; }
+    .bench::before { content: ""; position: absolute; left: 0; top: 4px; width: 100%; border-top: 1px solid var(--wf-text-muted); }
+    .delivery { padding: clamp(22px, 3vw, 34px); margin-top: 44px; }
+    .delivery h2 { font-size: 23px; }
+    .delivery dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
+    .delivery dt { font-weight: 600; margin-bottom: 3px; }
+    dd { margin: 0; }
+    .foot { margin: 30px 0; padding-top: 16px; border-top: 1px solid var(--wf-border); font-size: 12px; }
+    dialog { width: min(390px, calc(100% - 32px)); border: 1px solid var(--wf-text-muted); border-radius: var(--wf-radius); padding: 24px; color: var(--wf-text); }
+    dialog::backdrop { background: rgb(29 29 31 / .27); }
+    dialog h2 { font-size: 25px; margin-block: 10px 8px; }
+    dialog p { margin: 10px 0; }
+    dialog form { margin-top: 18px; }
+    dialog select { max-width: 100%; font: inherit; padding: 7px; background: var(--wf-surface); color: var(--wf-text); border: 1px solid var(--wf-border); border-radius: 4px; }
+    .size-field { display: grid; gap: 5px; margin: 14px 0; }
+    .size-field[hidden] { display: none; }
+    @media (max-width: 800px) {
+      .art-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hero, .print-intro { grid-template-columns: 1fr 1fr; }
+      .studio { height: 108px; }
+    }
+    @media (max-width: 620px) {
+      .hero, .print-intro, .delivery dl { grid-template-columns: 1fr; }
+      .hero-photo, .print-photo { border-left: 0; border-top: 1px solid var(--wf-border-soft); min-height: 180px; }
+      .wall { height: 125px; }
+      .wall .paper { width: 55px; height: 72px; }
+      .gallery-head { align-items: start; flex-direction: column; }
+      .intro-copy { gap: 12px; }
+      .gallery-head p { margin-top: 6px; }
+      .art-grid { gap: 10px; }
+      .art-card .wf-media { aspect-ratio: 1.25; }
+      .card-info { padding: 12px; }
+      .card-bottom { flex-direction: column; gap: 1px; }
+      .state { top: 6px; left: 6px; }
+      .masthead { min-height: 55px; }
+      .foot { align-items: baseline; }
+    }
+    @media (max-width: 360px) {
+      .art-grid { grid-template-columns: 1fr; }
+      .masthead { flex-wrap: wrap; padding-block: 8px; gap: 2px 14px; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#collection">Skip to collection</a>
+  <p class="release">Newsletter early access · Dec 14 &nbsp; | &nbsp; Public release · Dec 15, 2026</p>
+  <div class="wf-page">
+    <header class="masthead">
+      <a class="signature" href="#top">Kimberillo</a>
+      <nav aria-label="Collection navigation"><a href="#originals">Originals</a><a href="#prints">Prints</a><a href="#delivery">Delivery</a></nav>
+    </header>
+    <main id="collection">
+      <section class="hero" aria-labelledby="collection-title">
+        <div class="intro-copy">
+          <span class="wf-label">Kimber Helm · 2024–2025</span>
+          <h1 id="collection-title">Rediscovering Home</h1>
+          <p>Twelve oil paintings of Alberta, from the foothills to the mountain lakes.</p>
+          <nav aria-label="Browse by format" class="actions">
+            <a class="wf-btn" href="#originals">Original paintings</a>
+            <a class="wf-btn" href="#prints">Large-format prints</a>
+          </nav>
+        </div>
+        <figure class="wf-media hero-photo">
+          <div class="studio" aria-hidden="true"><span class="panel"></span><span class="panel"></span><span class="panel"></span></div>
+          <figcaption>Studio photograph · the framed collection</figcaption>
+        </figure>
+      </section>
+      <section id="originals" class="gallery" aria-labelledby="originals-title">
+        <header class="gallery-head">
+          <div>
+            <span class="wf-label">Oil on panel</span>
+            <h2 id="originals-title">Original paintings</h2>
+            <p>Each available original is 8 × 10 in., set in a maple floater frame.</p>
+          </div>
+          <span class="tally">7 available · 5 sold</span>
+        </header>
+        <ul class="art-grid">
+          <li>
+              <article class="art-card" id="original-these-are-the-days" aria-labelledby="original-these-are-the-days-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-these-are-the-days-title">These are the Days</h3>
+                  <p class="location">Two Jack Lake</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for These are the Days">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-around-the-bend" aria-labelledby="original-around-the-bend-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel landscape" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-around-the-bend-title">Around the Bend</h3>
+                  <p class="location">Lake Minnewanka</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for Around the Bend">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-turbulence" aria-labelledby="original-turbulence-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel landscape" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-turbulence-title">Turbulence</h3>
+                  <p class="location">Johnston Canyon</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for Turbulence">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-into-the-expanse" aria-labelledby="original-into-the-expanse-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-into-the-expanse-title">Into the Expanse</h3>
+                  <p class="location">Glenbow Ranch</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for Into the Expanse">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-between-branches" aria-labelledby="original-between-branches-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-between-branches-title">Between Branches</h3>
+                  <p class="location">Gap Lake</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for Between Branches">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-hidden-places" aria-labelledby="original-hidden-places-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-hidden-places-title">Hidden Places</h3>
+                  <p class="location">Big Hill Springs</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for Hidden Places">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-in-the-valley" aria-labelledby="original-in-the-valley-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-in-the-valley-title">In the Valley</h3>
+                  <p class="location">Bar U Ranch</p>
+                  <div class="card-bottom">
+                    <span>$425 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="View original for In the Valley">View original</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-standing-tall" aria-labelledby="original-standing-tall-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                  <span class="state">Sold</span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-standing-tall-title">Standing Tall</h3>
+                  <p class="location">Lake Agnes</p>
+                  <div class="card-bottom">
+                    <span class="sold-note">Original in a private collection</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-larches-in-the-cirque" aria-labelledby="original-larches-in-the-cirque-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel square" aria-hidden="true"></span>
+                  <span class="state">Sold</span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-larches-in-the-cirque-title">Larches in the Cirque</h3>
+                  <p class="location">Peter Lougheed Provincial Park</p>
+                  <div class="card-bottom">
+                    <span class="sold-note">Original in a private collection</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-garden-of-time" aria-labelledby="original-garden-of-time-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                  <span class="state">Sold</span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-garden-of-time-title">Garden of Time</h3>
+                  <p class="location">Cascade of Time Gardens</p>
+                  <div class="card-bottom">
+                    <span class="sold-note">Original in a private collection</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-reflections-in-purple" aria-labelledby="original-reflections-in-purple-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                  <span class="state">Sold</span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-reflections-in-purple-title">Reflections in Purple</h3>
+                  <p class="location">Cascade Ponds</p>
+                  <div class="card-bottom">
+                    <span class="sold-note">Original in a private collection</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="original-by-still-waters" aria-labelledby="original-by-still-waters-title" data-format="original">
+                <div class="wf-media">
+                  <span class="panel portrait" aria-hidden="true"></span>
+                  <span class="state">Sold</span>
+                </div>
+                <div class="card-info">
+                  <h3 id="original-by-still-waters-title">By Still Waters</h3>
+                  <p class="location">Bow River, Canmore</p>
+                  <div class="card-bottom">
+                    <span class="sold-note">Original in a private collection</span>
+                  </div>
+                </div>
+              </article>
+            </li>
+        </ul>
+      </section>
+      <section id="prints" class="gallery" aria-labelledby="prints-title">
+        <header class="print-intro">
+          <div class="intro-copy">
+            <span class="wf-label">Signed archival prints</span>
+            <h2 id="prints-title">Large-format prints</h2>
+            <p>Five landscapes on Hahnemühle Photo Rag, a 308 gsm cotton paper. Each print is hand-signed with a one-inch border.</p>
+            <p>Image sizes from 16 × 20 to 24 × 36 in. · From $175 CAD</p>
+          </div>
+          <figure class="wf-media print-photo">
+            <div class="wall" aria-hidden="true"><span class="paper"></span><span class="bench"></span></div>
+            <figcaption>Scale photograph · Standing Tall on a wall</figcaption>
+          </figure>
+        </header>
+        <ul class="art-grid">
+          <li>
+              <article class="art-card" id="print-standing-tall" aria-labelledby="print-standing-tall-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-standing-tall-title">Standing Tall</h3>
+                  <p class="location">Lake Agnes</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Standing Tall">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-these-are-the-days" aria-labelledby="print-these-are-the-days-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-these-are-the-days-title">These are the Days</h3>
+                  <p class="location">Two Jack Lake</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for These are the Days">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-into-the-expanse" aria-labelledby="print-into-the-expanse-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-into-the-expanse-title">Into the Expanse</h3>
+                  <p class="location">Glenbow Ranch</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Into the Expanse">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-garden-of-time" aria-labelledby="print-garden-of-time-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-garden-of-time-title">Garden of Time</h3>
+                  <p class="location">Cascade of Time Gardens</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Garden of Time">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-reflections-in-purple" aria-labelledby="print-reflections-in-purple-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper portrait" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-reflections-in-purple-title">Reflections in Purple</h3>
+                  <p class="location">Cascade Ponds</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Reflections in Purple">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+        </ul>
+      </section>
+      <aside id="delivery" class="delivery" aria-labelledby="delivery-title">
+        <span class="wf-label">Collector information</span>
+        <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
+        <dl>
+          <div><dt>Shipping</dt><dd>Originals and prints ship in early January. Shipping is additional.</dd></div>
+          <div><dt>Local orders</dt><dd>Calgary and Okotoks pickup or delivery before Christmas. Confirm timing for your order.</dd></div>
+          <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
+        </dl>
+      </aside>
+    </main>
+    <footer class="foot"><span>Kimberillo · Kimber Helm</span><a href="#top">Back to collection ↑</a></footer>
+  </div>
+  <dialog id="listing" aria-labelledby="listing-title" aria-describedby="listing-info">
+    <span class="wf-label">Shopify listing preview</span>
+    <h2 id="listing-title"></h2>
+    <p id="listing-info"></p>
+    <label class="size-field" hidden>Image size and price
+      <select>
+        <option>16 × 20 in. · $175 CAD</option>
+        <option>18 × 24 in. · $225 CAD</option>
+        <option>20 × 30 in. · $295 CAD</option>
+        <option>24 × 30 in. · $355 CAD</option>
+        <option>24 × 36 in. · $395 CAD</option>
+      </select>
+    </label>
+    <p>The live gallery will open the individual Shopify listing here.</p>
+    <form method="dialog"><button autofocus>Back to gallery</button></form>
+  </dialog>
+  <script>
+    const listing = document.querySelector('#listing');
+    const sizeField = listing.querySelector('.size-field');
+
+    for (const button of document.querySelectorAll('.card-bottom button')) {
+      button.addEventListener('click', () => {
+        const artwork = button.closest('article');
+        const isPrint = artwork.dataset.format === 'print';
+        listing.querySelector('h2').textContent = artwork.querySelector('h3').textContent;
+        listing.querySelector('#listing-info').textContent = isPrint
+          ? 'Large-format print · Signed cotton paper print with a one-inch border.'
+          : 'Original oil painting · 8 × 10 in. · Maple frame · $425 CAD';
+        sizeField.hidden = !isPrint;
+        sizeField.querySelector('select').selectedIndex = 0;
+        listing.showModal();
+      });
+    }
+  </script>
+</body>
+</html>
