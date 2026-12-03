@@ -14,7 +14,6 @@
       --ink: #191919;
       --muted: #60625f;
       --hairline: #dcded9;
-      --shadow: 0 8px 36px rgb(24 29 23 / 7%);
       --gutter: clamp(20px, 6vw, 84px);
       font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     }
@@ -34,51 +33,54 @@
     .wrapper { width: min(100%, 1392px); padding-inline: var(--gutter); margin-inline: auto; }
     .skip { position: fixed; z-index: 2; top: 8px; left: 8px; padding: 8px; background: var(--surface); transform: translateY(-160%); }
     .skip:focus { transform: none; }
+    @font-face {
+      font-family: YoungSerif;
+      src: url("assets/youngserif.woff2") format("woff2");
+      font-display: swap;
+    }
     .collection-cover {
+      position: relative;
+      isolation: isolate;
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-      align-items: center;
-      gap: clamp(1.5rem, 4vw, 4rem);
-      padding: clamp(32px, 5.5vw, 78px);
-      border-radius: clamp(24px, 3vw, 42px);
-      background: var(--surface);
-      box-shadow: var(--shadow);
+      align-items: end;
+      min-height: clamp(34rem, 76svh, 52rem);
+      background: #393b36;
+      color: white;
     }
-    h1 { font-size: clamp(2.55rem, 6.3vw, 5.75rem); line-height: 1.04; letter-spacing: -.058em; }
+    .cover-art, .collection-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cover-art { z-index: -2; object-fit: cover; object-position: 50% 44%; }
+    .collection-cover::before {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg, rgb(19 24 25 / 74%), transparent 83%),
+                  linear-gradient(0deg, rgb(18 22 22 / 62%), transparent 60%);
+    }
+    .cover-copy { padding-block: clamp(3rem, 6vw, 6rem); }
+    h1 { font: 400 clamp(2.5rem, 6.6vw, 6.8rem)/1.04 YoungSerif, Georgia, serif; letter-spacing: -.045em; }
     h1 span { display: block; }
-    .cover-copy > p:not([class]) { max-width: 32ch; margin-top: 1rem; font-size: clamp(.95rem, 1.3vw, 1.1rem); }
-    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-block: 1.35rem 1rem; }
-    .formats a {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: .7rem 1.15rem; border: 0; border-radius: 100px;
-      font-size: .875rem; font-weight: 500; text-decoration: none;
-    }
-    .formats a:first-child { color: var(--surface); background: var(--ink); }
-    .formats a:last-child { color: var(--ink); background: var(--field); }
+    .cover-copy > p:not([class]) { max-width: 36ch; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
+    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1.4rem 1rem; }
+    .formats a { padding: .7rem 1.15rem; border: 1px solid white; border-radius: 100px; font-size: .875rem; text-decoration: none; }
+    .formats a:first-child { color: var(--ink); background: white; }
+    .formats a:last-child { background: rgb(15 18 17 / 58%); }
     .formats a:hover { text-decoration: underline; }
-    .dates { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+    .formats a:focus-visible { outline-color: white; }
+    .dates { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .875rem; }
     .dates time { white-space: nowrap; }
-    .cover-studies { width: min(100%, 370px); justify-self: center; aspect-ratio: 1.18; position: relative; }
-    .study { height: auto; display: block; }
-    .cover-studies .study { position: absolute; background: var(--surface); padding: 5px; box-shadow: 0 4px 20px rgb(27 30 25 / 9%); }
-    .cover-studies .back { width: 64%; left: 0; bottom: 20%; transform: rotate(-5deg); }
-    .cover-studies .front { width: 54%; right: 0; bottom: 6%; transform: rotate(3deg); }
 
-    .dates { color: var(--muted); font-size: .8125rem; }
-
-    .print-intro, .art-card, .delivery { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
-    .print-intro { display: grid; grid-template-columns: 1fr 1.12fr; overflow: hidden; }
-    .intro-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(22px, 3.6vw, 46px); gap: 16px; }
-    .intro-copy p { max-width: 40ch; }
-    .gallery { font-size: 14px; }
+    .art-card, .delivery { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
+    .gallery { padding-block: clamp(40px, 6vw, 84px); font-size: 14px; }
+    .prints-band { background: #d3c7f3; }
+    .stationery-band { background: #eee9d9; }
+    .print-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-bottom: 32px; }
+    .print-intro p { max-width: 43ch; margin-top: 12px; }
     .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
     .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; }
     .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: #f5f5f7; }
     .wf-media figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 11px; line-height: 1.35; }
-    .print-photo { min-height: 268px; border-left: 1px solid #e5e5e7; }
+    .print-photo { min-height: 220px; background: #e5def4; border-radius: 8px; }
     .panel, .paper { display: block; background: #fff; border: 1px solid #86868b; position: relative; }
     .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid #d2d2d7; inset: 4px; background: #f5f5f7; }
-    .gallery { padding-top: clamp(34px, 5vw, 64px); }
     .gallery-head { margin-bottom: 18px; }
 
 
@@ -95,20 +97,16 @@
     .card-bottom { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 10px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; font-size: 13px; }
     .card-bottom button { padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; border: none; }
     .sold-note { font-size: 13px; padding-block: 5px; }
-    .print-intro { margin-bottom: 18px; background: #d3c7f3; border-color: #c5b7e5; }
-    .print-photo { background: #e5def4; border-color: #c5b7e5; }
     .stationery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .stationery-grid img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 10px; }
     .stationery-grid .sticker-photo { object-fit: contain; background: #d2c4e2; }
-    .stationery-grid h3 { margin-block: 12px 4px; font-size: 20px; font-weight: 600; }
-    .stationery-grid p + p { margin-top: 4px; }
+    .stationery-grid a { display: block; width: fit-content; padding-block: 12px; font: 400 1.15rem/1.35 Walsheim, sans-serif; }
     @media (max-width: 540px) { .stationery-grid { grid-template-columns: 1fr; } }
-    .print-intro .intro-copy { gap: 12px; }
     .wall { width: 76%; height: 164px; position: relative; display: grid; justify-items: center; }
     .wall .paper { width: 76px; height: 98px; }
     .bench { position: absolute; bottom: 0; width: 70%; height: 28px; border: 1px solid #86868b; border-bottom: none; }
     .bench::before { content: ""; position: absolute; left: 0; top: 4px; width: 100%; border-top: 1px solid #86868b; }
-    .delivery { padding: clamp(22px, 3vw, 34px); margin-top: 44px; }
+    .delivery { padding: clamp(22px, 3vw, 34px); margin-block: clamp(28px, 4vw, 54px); }
     .delivery h2 { font-size: 23px; }
     .delivery dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
     .delivery dt { font-weight: 600; margin-bottom: 3px; }
@@ -130,19 +128,13 @@
     dialog button { border: 1px solid var(--hairline); border-radius: 6px; padding: 8px 14px; }
     @media (max-width: 800px) {
       .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .print-intro { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 700px) {
-
-      .collection-cover { padding: 30px; gap: 1.5rem; grid-template-columns: 1.15fr .85fr; }
-      h1 { font-size: clamp(2.4rem, 7.8vw, 3.5rem); }
     }
     @media (max-width: 620px) {
       .print-intro, .delivery dl { grid-template-columns: 1fr; }
-      .print-photo { border-left: 0; border-top: 1px solid #e5e5e7; min-height: 180px; }
+      .print-photo { min-height: 180px; }
       .wall { height: 125px; }
       .wall .paper { width: 55px; height: 72px; }
-      .intro-copy { gap: 12px; }
+
 
       .art-grid { gap: 10px; }
       .art-card .wf-media { aspect-ratio: 1.25; }
@@ -151,10 +143,9 @@
 
     }
     @media (max-width: 540px) {
-      .collection-cover { grid-template-columns: 1fr; gap: 16px; padding: 28px 24px 20px; }
-      .cover-studies { width: min(70%, 220px); aspect-ratio: 1.65; }
-      .cover-studies .back { width: 55%; bottom: 7%; }
-      .cover-studies .front { width: 42%; bottom: 0; }
+      .collection-cover { min-height: clamp(32rem, 75svh, 44rem); }
+      .cover-art { object-position: 58% 35%; }
+      .collection-cover::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
       .dates { gap: .15rem .8rem; }
       .formats { gap: 6px; }
       .formats a { padding: .65rem .85rem; }
@@ -169,13 +160,6 @@
   <link rel="stylesheet" href="site/header.css">
 </head>
 <body id="top">
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute; pointer-events:none">
-    <defs>
-      <!-- Self-contained, four-tone composition studies derived from the artist’s collection scans. -->
-    <image id="study-these-are-the-days" width="119" height="150" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHcAAACWAgMAAACZT/8+AAABdmlDQ1BJQ0MgUHJvZmlsZQAAeJx1kb1LQlEYxn9qUZghVENEwx0qChSiIBrLBheJMIOsFr1+BWqXe5WQ1qClQWiIWvoa+g9qDVoLgqAIIpob+1pCbu9RQQk7l3PfH885z8t7nwvOUFbPWW0zkMsXzHAwoC1HV7SON9z04GUMLaZbxuzCQoh/1/cDDlXv/arX//darq5E0tLB0Sk8pRtmQVimIbRZMBTvCvfpmVhC+FjYZ8qAwjdKj9f4VXG6xp+KzUh4Dpyqp5Zu4ngT6xkzJzwqPJTLFvX6POpLPMn80qLUAdmDWIQJEkAjTpF1shTwS81LZq1941XfPBvi0eVtUMIUR5qMeH2iFqVrUmpK9KQ8WUoq9795WqnJiVp3TwDaX2z7Yxg69qBStu2fE9uunILrGa7yDf+G5DT9JXq5oQ0dgXcbLq4bWnwfLneg/8mImbGq5JLtTKXg/Ry6o9B7B+7VWlb1c84eIbIlv+gWDg5hRO57134BNbhoIvV0nCwAAAAMUExURW1wbJmcmL3Au9ze2ZXG7qMAAAKiSURBVHja7ZY7rhshFIY/0EzvSJ5V3EWE7MBSxquEYhYQKTRZjV3QQ3JSMA/ANlUSRbqXapif834qoXN+arrnA/6A3zucYHiN3jy/OtS+y1z6su992Ivray4dWCq7ZSkgu0AiFfA9lqTRERqvuYq19RXsEb+Dl77PR9PChlUaAJMh318YNq0SN/jU4KYOydjApyYkF9JmlGNXZE+HndyCVV99fn2oZmRDM4PQ2u0h2uN24+Z0oQzcliJidTK1SRnrn+rLucriVvb5Sarqxhk72+AfI5adEZb99oyatBZBCw9rCrOIcI6gbZlEas6+tSklDAuaapCpy7w6JShFRMNS8VczgM+inV7tqAsghnCoZtuiJyQQ2TS3Jf8lbVbthkVXRCKQSd1h91EDAR+XnV7vf29uexcwufgPOOHFQ3RImdVaslj5XsSk6GtJHOLYuEHKJbTCAfHp5YagPYSQFQ2FwYXd0WeZkViKHwCNOxpL5T0+XWd0FOtTSnWvXItUoQPclyLoVfyM9iDIEfRQsjltXov+SUoy6O3lvRQ90PaWOuVWLe56l+iqV+MMHq/3DKq6KicF97inA5CIYWswZm3DWwF7g1iY3tbrVDfsnCvcfG3+obl7GGJVCdYxj0tbof5wqDxp2EG+gdhXMzQlAfeQMG2vvs7FOHg4uYL/rzNeurvDaeivFqoLG8xTeOLFMAMNk7l01hpl8pBSeViN11KEum7B330dl1a18VLMiuGhgzNe/9FCpkyfejoUVS90wsJVXEf2iJpfwoZTLTtaVxThWZnSRfHHW1Ui2cc7dQjPlqeHYVF/F8vBqdhAm5AoUzbLm1Uz4pg+DznAk/HjUO1ruaMMuY+EGNT9eUjEQwqVRj3N283r4/ydpjS/Q6M/0ulPn9+ajRWobSPv3wAAAABJRU5ErkJggg=="/>
-    <image id="study-around-the-bend" width="135" height="108" href="data:image/png;base64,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"/>
-    </defs>
-  </svg>
   <a class="skip" href="#collection">Skip to collection</a>
   <div class="header-band">
   <header class="site-header">
@@ -189,10 +173,13 @@
     </nav>
   </header>
   </div>
-  <div class="wrapper">
     <main id="collection">
       <section class="collection-cover" aria-labelledby="collection-title">
-        <div class="cover-copy">
+        <img class="cover-art" src="assets/rediscovering-home-5843-1440.jpg"
+             srcset="assets/rediscovering-home-5843-960.jpg 960w, assets/rediscovering-home-5843-1440.jpg 1440w"
+             sizes="100vw" width="1440" height="1152" fetchpriority="high"
+             alt="Around the Bend, an oil painting of golden larches along the rocky shore of Lake Minnewanka.">
+        <div class="cover-copy wrapper">
           <h1 id="collection-title">Rediscovering <span>Home</span></h1>
           <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
           <nav class="formats" aria-label="Browse by format">
@@ -204,12 +191,8 @@
             <span>Public release <time datetime="2026-12-15">Dec 15, 2026</time></span>
           </p>
         </div>
-        <div class="cover-studies" aria-hidden="true">
-          <svg class="study back" width="135" height="108" viewBox="0 0 135 108" aria-hidden="true"><use href="#study-around-the-bend"/></svg>
-          <svg class="study front" width="119" height="150" viewBox="0 0 119 150" aria-hidden="true"><use href="#study-these-are-the-days"/></svg>
-        </div>
       </section>
-      <section id="originals" class="gallery" aria-labelledby="originals-title">
+      <section id="originals" class="gallery wrapper" aria-labelledby="originals-title">
         <h2 class="gallery-head" id="originals-title">Rediscovering Home Collection</h2>
         <ul class="art-grid">
           <li>
@@ -389,10 +372,11 @@
             </li>
         </ul>
       </section>
-      <section id="prints" class="gallery" aria-labelledby="prints-title">
+      <section id="prints" class="gallery prints-band" aria-labelledby="prints-title">
+        <div class="wrapper">
         <header class="print-intro">
           <div class="intro-copy">
-            <h2 id="prints-title">Museum-Quality Fine Art Prints</h2>
+            <h2 id="prints-title">Prints</h2>
             <p>Fine art prints for when you want a bold impact on your walls. Sizes range from 16 x 20 inches to 24 x 36 inches.</p>
           </div>
           <figure class="wf-media print-photo">
@@ -492,7 +476,9 @@
               </article>
             </li>
         </ul>
+        </div>
       </section>
+      <div class="wrapper">
       <aside id="delivery" class="delivery" aria-labelledby="delivery-title">
 
         <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
@@ -502,26 +488,24 @@
           <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
         </dl>
       </aside>
-      <section id="stationery" class="gallery" aria-labelledby="stationery-title">
+      </div>
+      <section id="stationery" class="gallery stationery-band" aria-labelledby="stationery-title">
+        <div class="wrapper">
         <h2 class="gallery-head" id="stationery-title">Stationery</h2>
         <div class="stationery-grid">
           <article>
             <img src="assets/greeting-cards-800.webp" width="800" height="533" loading="lazy" alt="A selection of Rediscovering Home greeting cards.">
-            <h3>Greeting cards</h3>
-            <p><a href="https://kimberillo.myshopify.com/products/complete-fine-art-card-set-rediscovering-home-collection">Shop the complete card set</a></p>
-            <p><a href="https://kimberillo.myshopify.com/products/standing-tall-card">Shop the Standing Tall card</a></p>
+            <a href="https://kimberillo.myshopify.com/search?type=product&amp;q=card">shop greeting cards</a>
           </article>
           <article>
             <img class="sticker-photo" src="standing-tall-sticker.webp" width="720" height="720" loading="lazy" alt="Standing Tall art sticker on a lavender background.">
-            <h3>Stickers</h3>
-            <p>Standing Tall and Reflections in Purple</p>
-            <p><a href="https://kimberillo.com/contact/">Ask about stickers</a></p>
+            <a href="https://kimberillo.myshopify.com/search?type=product&amp;q=title%3Asticker">shop stickers</a>
           </article>
+        </div>
         </div>
       </section>
     </main>
-  </div>
-  <footer class="site-footer"><p>© 2026 Kimber Helm. All rights reserved.</p><div class="social"><a href="https://www.instagram.com/kimberillo/">Instagram</a><a href="https://www.youtube.com/@kimberillo">YouTube</a><a href="https://kimberillo.myshopify.com/">Shop</a></div></footer>
+  <footer class="site-footer"><p>© 2026 Kimber Helm. All rights reserved.</p><div class="social"><a href="https://www.instagram.com/kimberillo/">Instagram</a><a href="https://www.youtube.com/@kimberillo">YouTube</a></div></footer>
   <dialog id="listing" aria-labelledby="listing-title" aria-describedby="listing-info">
 
     <h2 id="listing-title"></h2>
