@@ -34,13 +34,6 @@
     .wrapper { width: min(100%, 1392px); padding-inline: var(--gutter); margin-inline: auto; }
     .skip { position: fixed; z-index: 2; top: 8px; left: 8px; padding: 8px; background: var(--surface); transform: translateY(-160%); }
     .skip:focus { transform: none; }
-    .masthead, .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .masthead { padding-block: 1.15rem; }
-    .wordmark { font-size: 1.25rem; font-weight: 600; letter-spacing: -.05em; text-decoration: none; }
-    .masthead nav { display: flex; flex-wrap: wrap; gap: clamp(.8rem, 2.5vw, 2rem); font-size: .875rem; }
-    .masthead nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-    .masthead nav a:hover { text-decoration: underline; }
-
     .collection-cover {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -62,7 +55,7 @@
     }
     .formats a:first-child { color: var(--surface); background: var(--ink); }
     .formats a:last-child { color: var(--ink); background: var(--field); }
-    .formats a:hover, .foot a:hover { text-decoration: underline; }
+    .formats a:hover { text-decoration: underline; }
     .dates { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
     .dates time { white-space: nowrap; }
     .cover-studies { width: min(100%, 370px); justify-self: center; aspect-ratio: 1.18; position: relative; }
@@ -71,7 +64,7 @@
     .cover-studies .back { width: 64%; left: 0; bottom: 20%; transform: rotate(-5deg); }
     .cover-studies .front { width: 54%; right: 0; bottom: 6%; transform: rotate(3deg); }
 
-    .dates, .foot { color: var(--muted); font-size: .8125rem; }
+    .dates { color: var(--muted); font-size: .8125rem; }
 
     .print-intro, .art-card, .delivery { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
     .print-intro { display: grid; grid-template-columns: 1fr 1.12fr; overflow: hidden; }
@@ -86,9 +79,9 @@
     .panel, .paper { display: block; background: #fff; border: 1px solid #86868b; position: relative; }
     .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid #d2d2d7; inset: 4px; background: #f5f5f7; }
     .gallery { padding-top: clamp(34px, 5vw, 64px); }
-    .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .gallery-head p { margin-top: 8px; }
-    .tally { white-space: nowrap; font-size: 13px; }
+    .gallery-head { margin-bottom: 18px; }
+
+
     .art-grid { display: grid; list-style: none; padding: 0; margin: 0; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .art-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
     .art-card .wf-media { aspect-ratio: 1.85; border-bottom: 1px solid #e5e5e7; }
@@ -96,13 +89,20 @@
     .art-card .landscape { aspect-ratio: 5/4; }
     .art-card .square { aspect-ratio: 1; }
     .art-card .paper::after, .wall .paper::after { inset: 8%; }
-    .state { position: absolute; top: 10px; left: 10px; padding: 2px 9px; border-radius: 3px; background: #fff; border: 1px solid var(--ink); font-size: 12px; font-weight: 600; }
+
     .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 5px; padding: 16px; }
     .location { font-size: 13px; }
     .card-bottom { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 10px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; font-size: 13px; }
     .card-bottom button { padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; border: none; }
     .sold-note { font-size: 13px; padding-block: 5px; }
-    .print-intro { margin-bottom: 18px; }
+    .print-intro { margin-bottom: 18px; background: #d3c7f3; border-color: #c5b7e5; }
+    .print-photo { background: #e5def4; border-color: #c5b7e5; }
+    .stationery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stationery-grid img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 10px; }
+    .stationery-grid .sticker-photo { object-fit: contain; background: #d2c4e2; }
+    .stationery-grid h3 { margin-block: 12px 4px; font-size: 20px; font-weight: 600; }
+    .stationery-grid p + p { margin-top: 4px; }
+    @media (max-width: 540px) { .stationery-grid { grid-template-columns: 1fr; } }
     .print-intro .intro-copy { gap: 12px; }
     .wall { width: 76%; height: 164px; position: relative; display: grid; justify-items: center; }
     .wall .paper { width: 76px; height: 98px; }
@@ -117,8 +117,8 @@
     .card-bottom button, dialog button { font: inherit; cursor: pointer; color: var(--ink); background: transparent; }
     .delivery h2 { line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
     .delivery dl { font-size: 14px; }
-    .foot { border-top: 1px solid var(--hairline); padding-block: 1rem; margin-top: 28px; }
-    .foot a { padding-block: .5rem; }
+
+
     dialog { width: min(390px, calc(100% - 32px)); border: 1px solid #86868b; border-radius: 10px; padding: 24px; color: var(--ink); }
     dialog::backdrop { background: rgb(29 29 31 / .27); }
     dialog h2 { font-size: 25px; margin-block: 10px 8px; }
@@ -133,7 +133,7 @@
       .print-intro { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 700px) {
-      .masthead { padding-block: .75rem; }
+
       .collection-cover { padding: 30px; gap: 1.5rem; grid-template-columns: 1.15fr .85fr; }
       h1 { font-size: clamp(2.4rem, 7.8vw, 3.5rem); }
     }
@@ -142,14 +142,13 @@
       .print-photo { border-left: 0; border-top: 1px solid #e5e5e7; min-height: 180px; }
       .wall { height: 125px; }
       .wall .paper { width: 55px; height: 72px; }
-      .gallery-head { align-items: start; flex-direction: column; }
       .intro-copy { gap: 12px; }
-      .gallery-head p { margin-top: 6px; }
+
       .art-grid { gap: 10px; }
       .art-card .wf-media { aspect-ratio: 1.25; }
       .card-info { padding: 12px; }
       .card-bottom { flex-direction: column; gap: 1px; }
-      .state { top: 6px; left: 6px; }
+
     }
     @media (max-width: 540px) {
       .collection-cover { grid-template-columns: 1fr; gap: 16px; padding: 28px 24px 20px; }
@@ -159,13 +158,14 @@
       .dates { gap: .15rem .8rem; }
       .formats { gap: 6px; }
       .formats a { padding: .65rem .85rem; }
-      .masthead nav { gap: .8rem; font-size: .8rem; }
+
     }
     @media (max-width: 360px) {
       .art-grid { grid-template-columns: 1fr; }
-      .masthead { flex-wrap: wrap; gap: 0 12px; }
+
     }
   </style>
+  <link rel="stylesheet" href="collection-site.css">
 </head>
 <body id="top">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute; pointer-events:none">
@@ -178,11 +178,14 @@
   <a class="skip" href="#collection">Skip to collection</a>
   <div class="wrapper">
     <header class="masthead">
-      <a class="wordmark" href="#top">Kimberillo</a>
-      <nav aria-label="Collection navigation">
+      <a class="wordmark" href="#top" aria-label="Kimberillo collection home"><img src="assets/kimber-wordmark.svg" width="262" height="69" alt="Kimberillo"></a>
+      <nav aria-label="Main navigation">
         <a href="#originals">Originals</a>
         <a href="#prints">Prints</a>
         <a href="#delivery">Delivery</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="https://kimberillo.com/bio/">About</a>
+        <a href="https://kimberillo.com/contact/">Contact</a>
       </nav>
     </header>
     <main id="collection">
@@ -192,7 +195,7 @@
           <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
           <nav class="formats" aria-label="Browse by format">
             <a href="#originals">Original paintings</a>
-            <a href="#prints">Large-format prints</a>
+            <a href="#prints">Fine Art Prints</a>
           </nav>
           <p class="dates">
             <span>Newsletter access <time datetime="2026-12-14">Dec 14</time></span>
@@ -205,14 +208,7 @@
         </div>
       </section>
       <section id="originals" class="gallery" aria-labelledby="originals-title">
-        <header class="gallery-head">
-          <div>
-
-            <h2 id="originals-title">Original paintings</h2>
-            <p>Each available original is an 8 × 10 in. oil on panel, set in a maple floater frame.</p>
-          </div>
-          <span class="tally">7 available · 5 sold</span>
-        </header>
+        <h2 class="gallery-head" id="originals-title">Rediscovering Home Collection</h2>
         <ul class="art-grid">
           <li>
               <article class="art-card" id="original-these-are-the-days" aria-labelledby="original-these-are-the-days-title" data-format="original">
@@ -323,13 +319,12 @@
               <article class="art-card" id="original-standing-tall" aria-labelledby="original-standing-tall-title" data-format="original">
                 <div class="wf-media">
                   <span class="panel portrait" aria-hidden="true"></span>
-                  <span class="state">Sold</span>
                 </div>
                 <div class="card-info">
                   <h3 id="original-standing-tall-title">Standing Tall</h3>
                   <p class="location">Lake Agnes</p>
                   <div class="card-bottom">
-                    <span class="sold-note">Original in a private collection</span>
+                    <span class="sold-note">Sold</span>
                   </div>
                 </div>
               </article>
@@ -338,13 +333,12 @@
               <article class="art-card" id="original-larches-in-the-cirque" aria-labelledby="original-larches-in-the-cirque-title" data-format="original">
                 <div class="wf-media">
                   <span class="panel square" aria-hidden="true"></span>
-                  <span class="state">Sold</span>
                 </div>
                 <div class="card-info">
                   <h3 id="original-larches-in-the-cirque-title">Larches in the Cirque</h3>
                   <p class="location">Peter Lougheed Provincial Park</p>
                   <div class="card-bottom">
-                    <span class="sold-note">Original in a private collection</span>
+                    <span class="sold-note">Sold</span>
                   </div>
                 </div>
               </article>
@@ -353,13 +347,12 @@
               <article class="art-card" id="original-garden-of-time" aria-labelledby="original-garden-of-time-title" data-format="original">
                 <div class="wf-media">
                   <span class="panel portrait" aria-hidden="true"></span>
-                  <span class="state">Sold</span>
                 </div>
                 <div class="card-info">
                   <h3 id="original-garden-of-time-title">Garden of Time</h3>
                   <p class="location">Cascade of Time Gardens</p>
                   <div class="card-bottom">
-                    <span class="sold-note">Original in a private collection</span>
+                    <span class="sold-note">Sold</span>
                   </div>
                 </div>
               </article>
@@ -368,13 +361,12 @@
               <article class="art-card" id="original-reflections-in-purple" aria-labelledby="original-reflections-in-purple-title" data-format="original">
                 <div class="wf-media">
                   <span class="panel portrait" aria-hidden="true"></span>
-                  <span class="state">Sold</span>
                 </div>
                 <div class="card-info">
                   <h3 id="original-reflections-in-purple-title">Reflections in Purple</h3>
                   <p class="location">Cascade Ponds</p>
                   <div class="card-bottom">
-                    <span class="sold-note">Original in a private collection</span>
+                    <span class="sold-note">Sold</span>
                   </div>
                 </div>
               </article>
@@ -383,13 +375,12 @@
               <article class="art-card" id="original-by-still-waters" aria-labelledby="original-by-still-waters-title" data-format="original">
                 <div class="wf-media">
                   <span class="panel portrait" aria-hidden="true"></span>
-                  <span class="state">Sold</span>
                 </div>
                 <div class="card-info">
                   <h3 id="original-by-still-waters-title">By Still Waters</h3>
                   <p class="location">Bow River, Canmore</p>
                   <div class="card-bottom">
-                    <span class="sold-note">Original in a private collection</span>
+                    <span class="sold-note">Sold</span>
                   </div>
                 </div>
               </article>
@@ -399,10 +390,8 @@
       <section id="prints" class="gallery" aria-labelledby="prints-title">
         <header class="print-intro">
           <div class="intro-copy">
-
-            <h2 id="prints-title">Large-format prints</h2>
-            <p>Five landscapes on Hahnemühle Photo Rag, a 308 gsm cotton paper. Each print is hand-signed with a one-inch border.</p>
-            <p>Image sizes from 16 × 20 to 24 × 36 in. · From $175 CAD</p>
+            <h2 id="prints-title">Museum-Quality Fine Art Prints</h2>
+            <p>Fine art prints for when you want a bold impact on your walls. Sizes range from 16 x 20 inches to 24 x 36 inches.</p>
           </div>
           <figure class="wf-media print-photo">
             <div class="wall" aria-hidden="true"><span class="paper"></span><span class="bench"></span></div>
@@ -485,20 +474,52 @@
                 </div>
               </article>
             </li>
+          <li>
+              <article class="art-card" id="print-turbulence" aria-labelledby="print-turbulence-title" data-format="print">
+                <div class="wf-media">
+                  <span class="paper landscape" aria-hidden="true"></span>
+                </div>
+                <div class="card-info">
+                  <h3 id="print-turbulence-title">Turbulence</h3>
+                  <p class="location">Johnston Canyon</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Turbulence">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
         </ul>
       </section>
       <aside id="delivery" class="delivery" aria-labelledby="delivery-title">
 
         <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
         <dl>
-          <div><dt>Shipping</dt><dd>Originals and prints ship in early January. Shipping is additional.</dd></div>
-          <div><dt>Local orders</dt><dd>Calgary and Okotoks pickup or delivery before Christmas. Confirm timing for your order.</dd></div>
+          <div><dt>Shipping</dt><dd>Originals ship in mid to late December. Prints are made to order. Please allow 5 to 10 business days for fulfillment.</dd></div>
+          <div><dt>Local orders</dt><dd>Pickup in South Calgary or Okotoks can be arranged on request for $5.</dd></div>
           <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
         </dl>
       </aside>
+      <section id="stationery" class="gallery" aria-labelledby="stationery-title">
+        <h2 class="gallery-head" id="stationery-title">Stationery</h2>
+        <div class="stationery-grid">
+          <article>
+            <img src="assets/greeting-cards-800.webp" width="800" height="533" loading="lazy" alt="A selection of Rediscovering Home greeting cards.">
+            <h3>Greeting cards</h3>
+            <p><a href="https://kimberillo.myshopify.com/products/complete-fine-art-card-set-rediscovering-home-collection">Shop the complete card set</a></p>
+            <p><a href="https://kimberillo.myshopify.com/products/standing-tall-card">Shop the Standing Tall card</a></p>
+          </article>
+          <article>
+            <img class="sticker-photo" src="standing-tall-sticker.webp" width="720" height="720" loading="lazy" alt="Standing Tall art sticker on a lavender background.">
+            <h3>Stickers</h3>
+            <p>Standing Tall and Reflections in Purple</p>
+            <p><a href="https://kimberillo.com/contact/">Ask about stickers</a></p>
+          </article>
+        </div>
+      </section>
     </main>
-    <footer class="foot"><span>Kimberillo · Kimber Helm</span><a href="#top">Back to collection ↑</a></footer>
   </div>
+  <footer class="site-footer"><p>© 2026 Kimber Helm. All rights reserved.</p><div class="social"><a href="https://www.instagram.com/kimberillo/">Instagram</a><a href="https://www.youtube.com/@kimberillo">YouTube</a><a href="https://kimberillo.myshopify.com/">Shop</a></div></footer>
   <dialog id="listing" aria-labelledby="listing-title" aria-describedby="listing-info">
 
     <h2 id="listing-title"></h2>
