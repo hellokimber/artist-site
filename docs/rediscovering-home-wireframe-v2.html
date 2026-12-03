@@ -56,7 +56,7 @@
                   linear-gradient(0deg, rgb(18 22 22 / 62%), transparent 60%);
     }
     .cover-copy { padding-block: clamp(3rem, 6vw, 6rem); }
-    h1 { font: 400 clamp(2.5rem, 6.6vw, 6.8rem)/1.04 YoungSerif, Georgia, serif; letter-spacing: -.045em; }
+    h1 { font: 400 clamp(2.5rem, 6.6vw, 6.8rem)/1.04 YoungSerif, Georgia, serif; }
     h1 span { display: block; }
     .cover-copy > p:not([class]) { max-width: 36ch; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
     .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1.4rem 1rem; }
@@ -68,14 +68,14 @@
     .dates { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .875rem; }
     .dates time { white-space: nowrap; }
 
-    .art-card, .delivery { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
+    .art-card { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
     .gallery { padding-block: clamp(40px, 6vw, 84px); font-size: 14px; }
     .prints-band { background: #d3c7f3; }
     .stationery-band { background: #eee9d9; }
     .print-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-bottom: 32px; }
     .print-intro p { max-width: 43ch; margin-top: 12px; }
-    .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
-    .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; }
+    .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; }
+    .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 600; }
     .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: #f5f5f7; }
     .wf-media figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 11px; line-height: 1.35; }
     .print-photo { min-height: 220px; background: #e5def4; border-radius: 8px; }
@@ -100,20 +100,19 @@
     .stationery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .stationery-grid img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 10px; }
     .stationery-grid .sticker-photo { object-fit: contain; background: #d2c4e2; }
-    .stationery-grid a { display: block; width: fit-content; padding-block: 12px; font: 400 1.15rem/1.35 Walsheim, sans-serif; }
+    .stationery-grid a { display: block; width: fit-content; padding-block: 12px; text-decoration: none; font: 400 1.15rem/1.35 Walsheim, sans-serif; }
     @media (max-width: 540px) { .stationery-grid { grid-template-columns: 1fr; } }
     .wall { width: 76%; height: 164px; position: relative; display: grid; justify-items: center; }
     .wall .paper { width: 76px; height: 98px; }
     .bench { position: absolute; bottom: 0; width: 70%; height: 28px; border: 1px solid #86868b; border-bottom: none; }
     .bench::before { content: ""; position: absolute; left: 0; top: 4px; width: 100%; border-top: 1px solid #86868b; }
-    .delivery { padding: clamp(22px, 3vw, 34px); margin-block: clamp(28px, 4vw, 54px); }
-    .delivery h2 { font-size: 23px; }
+    .delivery { padding-block: clamp(40px, 5vw, 72px); }
+    .delivery h2 { font-size: 23px; line-height: 1.15; font-weight: 600; }
     .delivery dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
     .delivery dt { font-weight: 600; margin-bottom: 3px; }
     dd { margin: 0; }
 
     .card-bottom button, dialog button { font: inherit; cursor: pointer; color: var(--ink); background: transparent; }
-    .delivery h2 { line-height: 1.15; font-weight: 600; letter-spacing: -.035em; }
     .delivery dl { font-size: 14px; }
 
 
@@ -205,7 +204,7 @@
                   <p class="location">Two Jack Lake</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for These are the Days">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: These are the Days">shop original</button>
                   </div>
                 </div>
               </article>
@@ -220,7 +219,7 @@
                   <p class="location">Lake Minnewanka</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for Around the Bend">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: Around the Bend">shop original</button>
                   </div>
                 </div>
               </article>
@@ -235,7 +234,7 @@
                   <p class="location">Johnston Canyon</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for Turbulence">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: Turbulence">shop original</button>
                   </div>
                 </div>
               </article>
@@ -250,7 +249,7 @@
                   <p class="location">Glenbow Ranch</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for Into the Expanse">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: Into the Expanse">shop original</button>
                   </div>
                 </div>
               </article>
@@ -265,7 +264,7 @@
                   <p class="location">Gap Lake</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for Between Branches">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: Between Branches">shop original</button>
                   </div>
                 </div>
               </article>
@@ -280,7 +279,7 @@
                   <p class="location">Big Hill Springs</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for Hidden Places">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: Hidden Places">shop original</button>
                   </div>
                 </div>
               </article>
@@ -295,7 +294,7 @@
                   <p class="location">Bar U Ranch</p>
                   <div class="card-bottom">
                     <span>$425 CAD</span>
-                    <button type="button" aria-haspopup="dialog" aria-label="View original for In the Valley">View original</button>
+                    <button type="button" aria-haspopup="dialog" aria-label="shop original: In the Valley">shop original</button>
                   </div>
                 </div>
               </article>
@@ -478,17 +477,6 @@
         </ul>
         </div>
       </section>
-      <div class="wrapper">
-      <aside id="delivery" class="delivery" aria-labelledby="delivery-title">
-
-        <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
-        <dl>
-          <div><dt>Shipping</dt><dd>Originals ship in mid to late December. Prints are made to order. Please allow 5 to 10 business days for fulfillment.</dd></div>
-          <div><dt>Local orders</dt><dd>Pickup in South Calgary or Okotoks can be arranged on request for $5.</dd></div>
-          <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
-        </dl>
-      </aside>
-      </div>
       <section id="stationery" class="gallery stationery-band" aria-labelledby="stationery-title">
         <div class="wrapper">
         <h2 class="gallery-head" id="stationery-title">Stationery</h2>
@@ -504,6 +492,14 @@
         </div>
         </div>
       </section>
+      <aside id="delivery" class="delivery wrapper" aria-labelledby="delivery-title">
+        <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
+        <dl>
+          <div><dt>Shipping</dt><dd>Originals ship in mid to late December. Prints are made to order. Please allow 5 to 10 business days for fulfillment.</dd></div>
+          <div><dt>Local orders</dt><dd>Pickup in South Calgary or Okotoks can be arranged on request for $5.</dd></div>
+          <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
+        </dl>
+      </aside>
     </main>
   <footer class="site-footer"><p>© 2026 Kimber Helm. All rights reserved.</p><div class="social"><a href="https://www.instagram.com/kimberillo/">Instagram</a><a href="https://www.youtube.com/@kimberillo">YouTube</a></div></footer>
   <dialog id="listing" aria-labelledby="listing-title" aria-describedby="listing-info">
