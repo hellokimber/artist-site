@@ -38,28 +38,27 @@
       src: url("assets/youngserif.woff2") format("woff2");
       font-display: swap;
     }
-    .collection-cover {
+    .image-band {
       position: relative;
       isolation: isolate;
       display: grid;
-      align-items: end;
-      min-height: clamp(34rem, 76svh, 52rem);
       background: #393b36;
       color: white;
     }
-    .cover-art, .collection-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .cover-art { z-index: -2; object-fit: cover; object-position: 50% 44%; }
-    .collection-cover::before {
+    .collection-cover { align-items: end; min-height: clamp(34rem, 76svh, 52rem); }
+    .cover-art, .image-band::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cover-art { z-index: -2; object-fit: cover; object-position: 50% 40%; }
+    .image-band::before {
       content: "";
       z-index: -1;
       background: linear-gradient(90deg, rgb(19 24 25 / 74%), transparent 83%),
                   linear-gradient(0deg, rgb(18 22 22 / 62%), transparent 60%);
     }
     .cover-copy { padding-block: clamp(3rem, 6vw, 6rem); }
-    h1 { font: 400 clamp(2.5rem, 6.6vw, 6.8rem)/1.04 YoungSerif, Georgia, serif; }
+    h1 { font: 400 clamp(2.25rem, 5.8vw, 5.75rem)/1.04 YoungSerif, Georgia, serif; }
     h1 span { display: block; }
     .cover-copy > p:not([class]) { max-width: 36ch; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1.4rem 1rem; }
+    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1.4rem clamp(1.75rem, 3vw, 2.5rem); }
     .formats a { padding: .7rem 1.15rem; border: 1px solid white; border-radius: 100px; font-size: .875rem; text-decoration: none; }
     .formats a:first-child { color: var(--ink); background: white; }
     .formats a:last-child { background: rgb(15 18 17 / 58%); }
@@ -70,15 +69,35 @@
 
     .art-card { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
     .gallery { padding-block: clamp(40px, 6vw, 84px); font-size: 14px; }
-    .prints-band { background: #d3c7f3; }
-    .stationery-band { background: #eee9d9; }
-    .print-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-bottom: 32px; }
-    .print-intro p { max-width: 43ch; margin-top: 12px; }
+    .collection-story {
+      place-items: center;
+      min-height: clamp(27rem, 44vw, 38rem);
+      padding-block: clamp(3.5rem, 8vw, 7rem);
+      text-align: center;
+    }
+    .collection-story .cover-art { object-position: center 53%; }
+    .collection-story::before { background: rgb(17 22 25 / 62%); }
+    .collection-story blockquote {
+      max-width: 34ch;
+      margin: 0 auto;
+      font: 400 clamp(1.2rem, 2.5vw, 2rem)/1.5 YoungSerif, Georgia, serif;
+    }
+    .collection-story blockquote p + p { margin-top: 1em; }
+    .prints-band { padding-top: 0; background: #d3c7f3; }
+    .print-intro {
+      align-items: center;
+      min-height: clamp(19rem, 34vw, 32rem);
+      margin-bottom: clamp(28px, 4vw, 56px);
+      padding-block: 3rem;
+    }
+    .print-intro .cover-art { object-position: center 86%; }
+    .print-intro p { max-width: 43ch; margin-top: 12px; font-size: clamp(1rem, 1.35vw, 1.125rem); }
+    .stationery-band { background: white; }
+    .stationery-intro { margin-bottom: 24px; }
+    .stationery-intro p { margin-top: 8px; font: 400 1.2rem/1.4 Walsheim, sans-serif; }
     .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; }
     .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 600; }
     .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: #f5f5f7; }
-    .wf-media figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 11px; line-height: 1.35; }
-    .print-photo { min-height: 220px; background: #e5def4; border-radius: 8px; }
     .panel, .paper { display: block; background: #fff; border: 1px solid #86868b; position: relative; }
     .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid #d2d2d7; inset: 4px; background: #f5f5f7; }
     .gallery-head { margin-bottom: 18px; }
@@ -90,7 +109,7 @@
     .art-card .panel, .art-card .paper { height: 76%; aspect-ratio: 4/5; }
     .art-card .landscape { aspect-ratio: 5/4; }
     .art-card .square { aspect-ratio: 1; }
-    .art-card .paper::after, .wall .paper::after { inset: 8%; }
+    .art-card .paper::after { inset: 8%; }
 
     .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 5px; padding: 16px; }
     .location { font-size: 13px; }
@@ -99,13 +118,9 @@
     .sold-note { font-size: 13px; padding-block: 5px; }
     .stationery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .stationery-grid img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 10px; }
-    .stationery-grid .sticker-photo { object-fit: contain; background: #d2c4e2; }
+    .stationery-grid .sticker-photo { object-position: center 53%; }
     .stationery-grid a { display: block; width: fit-content; padding-block: 12px; text-decoration: none; font: 400 1.15rem/1.35 Walsheim, sans-serif; }
     @media (max-width: 540px) { .stationery-grid { grid-template-columns: 1fr; } }
-    .wall { width: 76%; height: 164px; position: relative; display: grid; justify-items: center; }
-    .wall .paper { width: 76px; height: 98px; }
-    .bench { position: absolute; bottom: 0; width: 70%; height: 28px; border: 1px solid #86868b; border-bottom: none; }
-    .bench::before { content: ""; position: absolute; left: 0; top: 4px; width: 100%; border-top: 1px solid #86868b; }
     .delivery { padding-block: clamp(40px, 5vw, 72px); }
     .delivery h2 { font-size: 23px; line-height: 1.15; font-weight: 600; }
     .delivery dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
@@ -129,12 +144,7 @@
       .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 620px) {
-      .print-intro, .delivery dl { grid-template-columns: 1fr; }
-      .print-photo { min-height: 180px; }
-      .wall { height: 125px; }
-      .wall .paper { width: 55px; height: 72px; }
-
-
+      .delivery dl { grid-template-columns: 1fr; }
       .art-grid { gap: 10px; }
       .art-card .wf-media { aspect-ratio: 1.25; }
       .card-info { padding: 12px; }
@@ -143,8 +153,8 @@
     }
     @media (max-width: 540px) {
       .collection-cover { min-height: clamp(32rem, 75svh, 44rem); }
-      .cover-art { object-position: 58% 35%; }
-      .collection-cover::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
+      .collection-cover .cover-art { object-position: 62% 40%; }
+      .image-band::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
       .dates { gap: .15rem .8rem; }
       .formats { gap: 6px; }
       .formats a { padding: .65rem .85rem; }
@@ -173,11 +183,11 @@
   </header>
   </div>
     <main id="collection">
-      <section class="collection-cover" aria-labelledby="collection-title">
-        <img class="cover-art" src="assets/rediscovering-home-5843-1440.jpg"
-             srcset="assets/rediscovering-home-5843-960.jpg 960w, assets/rediscovering-home-5843-1440.jpg 1440w"
-             sizes="100vw" width="1440" height="1152" fetchpriority="high"
-             alt="Around the Bend, an oil painting of golden larches along the rocky shore of Lake Minnewanka.">
+      <section class="collection-cover image-band" aria-labelledby="collection-title">
+        <img class="cover-art" src="assets/rediscovering-home-5825-1440.jpg"
+             srcset="assets/rediscovering-home-5825-960.jpg 960w, assets/rediscovering-home-5825-1440.jpg 1440w"
+             sizes="100vw" width="1440" height="1802" fetchpriority="high"
+             alt="Standing Tall, an oil painting of golden larches and mountains reflected in Lake Agnes.">
         <div class="cover-copy wrapper">
           <h1 id="collection-title">Rediscovering <span>Home</span></h1>
           <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
@@ -371,18 +381,30 @@
             </li>
         </ul>
       </section>
-      <section id="prints" class="gallery prints-band" aria-labelledby="prints-title">
+      <section class="collection-story image-band" aria-label="The story behind Rediscovering Home">
+        <img class="cover-art" src="assets/rediscovering-home-5830-1440.jpg"
+             srcset="assets/rediscovering-home-5830-960.jpg 960w, assets/rediscovering-home-5830-1440.jpg 1440w"
+             sizes="100vw" width="1440" height="1818" loading="lazy"
+             alt="Reflections in Purple, an oil painting of a footbridge and mountain peaks at Cascade Ponds.">
         <div class="wrapper">
-        <header class="print-intro">
-          <div class="intro-copy">
+          <blockquote>
+            <p>“In 2025, after living in central Alberta most of my life, I moved closer to family and the Rocky Mountains. I took my easel outdoors to get to know the landscapes I’d grown up with, now officially home.</p>
+            <p>Rediscovering Home is about seeing the familiar with new eyes and a grateful heart.”</p>
+          </blockquote>
+        </div>
+      </section>
+      <section id="prints" class="gallery prints-band" aria-labelledby="prints-title">
+        <header class="print-intro image-band">
+          <img class="cover-art" src="assets/rediscovering-home-5825-1440.jpg"
+               srcset="assets/rediscovering-home-5825-960.jpg 960w, assets/rediscovering-home-5825-1440.jpg 1440w"
+               sizes="100vw" width="1440" height="1802" loading="lazy"
+               alt="Detail of the water and painted reflections in Standing Tall.">
+          <div class="wrapper">
             <h2 id="prints-title">Prints</h2>
             <p>Fine art prints for when you want a bold impact on your walls. Sizes range from 16 x 20 inches to 24 x 36 inches.</p>
           </div>
-          <figure class="wf-media print-photo">
-            <div class="wall" aria-hidden="true"><span class="paper"></span><span class="bench"></span></div>
-            <figcaption>Scale photograph · Standing Tall on a wall</figcaption>
-          </figure>
         </header>
+        <div class="wrapper">
         <ul class="art-grid">
           <li>
               <article class="art-card" id="print-standing-tall" aria-labelledby="print-standing-tall-title" data-format="print">
@@ -479,14 +501,17 @@
       </section>
       <section id="stationery" class="gallery stationery-band" aria-labelledby="stationery-title">
         <div class="wrapper">
-        <h2 class="gallery-head" id="stationery-title">Stationery</h2>
+        <header class="stationery-intro">
+          <h2 id="stationery-title">Stationery</h2>
+          <p>Bring a little art into your every day</p>
+        </header>
         <div class="stationery-grid">
           <article>
             <img src="assets/greeting-cards-800.webp" width="800" height="533" loading="lazy" alt="A selection of Rediscovering Home greeting cards.">
             <a href="https://kimberillo.myshopify.com/search?type=product&amp;q=card">shop greeting cards</a>
           </article>
           <article>
-            <img class="sticker-photo" src="standing-tall-sticker.webp" width="720" height="720" loading="lazy" alt="Standing Tall art sticker on a lavender background.">
+            <img class="sticker-photo" src="standing-tall-sticker-in-hand.jpg" width="1200" height="1500" loading="lazy" alt="A hand holding the Standing Tall sticker above a table scattered with art stickers.">
             <a href="https://kimberillo.myshopify.com/search?type=product&amp;q=title%3Asticker">shop stickers</a>
           </article>
         </div>
