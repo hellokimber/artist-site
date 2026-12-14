@@ -61,7 +61,7 @@ Headings use their natural letter spacing. Section headings and navigation label
 | Olive | `#babc63` | Nature’s Dance band. This is its rendered color in homepage CSS. |
 | Coral | `#ff9696` | Collection and portfolio footers |
 | Pale lavender | `#f7f4fc` | Portfolio FAQ |
-| Gray borders and artwork placeholders | `#d2d2d7`, `#f5f5f7` | Launch art card border and image placeholder |
+| Gray borders and art card image backgrounds | `#d2d2d7`, `#f5f5f7` | Launch art card border and image background |
 | Purple keyboard focus | `#504078` | Shared nav and portfolio controls |
 
 ## Layout and components
@@ -72,14 +72,14 @@ Headings use their natural letter spacing. Section headings and navigation label
 | Sections | Gallery padding is `clamp(40px, 6vw, 84px)` on top and bottom. The Prints and Stationery headers sit 24px above their grids. | `.gallery`, `.print-intro`, `.stationery-intro` |
 | Hero | Full-width *Standing Tall* crop with a dark gradient. Title and links sit toward the lower left. The gap below the links is `clamp(1.75rem, 3vw, 2.5rem)`. | `.collection-cover`, `.cover-copy`, `.formats` |
 | Story | Centered text over full-width *Reflections in Purple*. The artwork has no overlay. A single `0 2px 14px rgb(17 22 25 / 35%)` shadow softens the edge of the white text against the image. | `.collection-story`, `.collection-story p` |
-| Artwork grids | Three columns above 800px, two at 800px and below, and one at 360px and below. Gaps are 16px, with 10px at 620px and below. Cards have white backgrounds, a 1px border, and 10px corners. | `.art-grid`, `.art-card`, `.card-info` |
+| Artwork grids | Three columns above 800px, two at 800px and below, and one at 360px and below. Gaps are 16px, with 10px at 620px and below. Cards have square image areas, white backgrounds, a 1px border, and 10px corners. | `.art-grid`, `.art-card`, `.art-media`, `.card-info` |
 | Stationery | Two columns with a 24px gap. One column at 540px and below. Images are cropped to 3:2. The card photo and hand-held sticker photo each have one plain-text link below. | `.stationery-grid`, `.sticker-photo` |
 | Shipping | Open section above the footer. Three columns with an 18px gap, then one at 620px and below. | `.delivery`, `.delivery dl` |
 | Header | White with a 106px wordmark and thin dividers between links. The header is capped at 1,280px. It stacks at 700px and below. | `.site-header`, `.wordmark` |
 | Footer | Full-width coral band with copyright, Instagram, and YouTube. Side padding is `clamp(24px, 6.7vw, 120px)`. Vertical padding is 45px, or 35px at 700px and below. | `.site-footer` |
 | Portfolio | Nature’s Dance uses a three-image row. Printmaking uses a three-column grid. Both stack at 700px and below. Sketchbooks uses a horizontal carousel. | `.nature .triptych`, `.print-grid`, `.sketchbook-gallery` in homepage CSS |
 
-The hero uses rounded links. Art cards use underlined actions. Stationery links have no underline. The launch preview shows 12 originals and 6 prints. Sold status appears once per sold original. The artwork cards still use placeholders and preview dialogs. The stationery links lead to Shopify listings.
+The hero uses rounded links. Art cards use underlined actions. Stationery links have no underline. The launch preview shows 12 originals and 6 prints. Sold status appears once per sold original. Available originals show a straight-on photo and switch to an angled photo on hover or keyboard focus on devices with a mouse or trackpad. Sold originals show their artwork JPG. The print cards use 16 × 20 mockups where available, and Turbulence uses its artwork JPG. The art card buttons open preview dialogs. The stationery links lead to Shopify listings.
 
 ## Plan an overall tweak
 

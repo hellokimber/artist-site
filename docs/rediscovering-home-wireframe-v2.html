@@ -98,19 +98,18 @@
     .stationery-intro p { margin-top: 8px; font: 400 1.2rem/1.4 Walsheim, sans-serif; }
     .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1.1; }
     .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 700; }
-    .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: #f5f5f7; }
-    .panel, .paper { display: block; background: #fff; border: 1px solid #86868b; position: relative; }
-    .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid #d2d2d7; inset: 4px; background: #f5f5f7; }
     .gallery-head { margin-bottom: 18px; }
 
 
     .art-grid { display: grid; list-style: none; padding: 0; margin: 0; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .art-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
-    .art-card .wf-media { aspect-ratio: 1.85; border-bottom: 1px solid #e5e5e7; }
-    .art-card .panel, .art-card .paper { height: 76%; aspect-ratio: 4/5; }
-    .art-card .landscape { aspect-ratio: 5/4; }
-    .art-card .square { aspect-ratio: 1; }
-    .art-card .paper::after { inset: 8%; }
+    .art-media { position: relative; aspect-ratio: 1; background: #f5f5f7; border-bottom: 1px solid #e5e5e7; }
+    .art-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .art-media .art-angle { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .art-media .art-angle { display: block; opacity: 0; }
+      .art-card:hover .art-angle, .art-card:focus-within .art-angle { opacity: 1; }
+    }
 
     .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 5px; padding: 16px; }
     .location { font-size: 13px; }
@@ -147,7 +146,6 @@
     @media (max-width: 620px) {
       .delivery dl { grid-template-columns: 1fr; }
       .art-grid { gap: 10px; }
-      .art-card .wf-media { aspect-ratio: 1.25; }
       .card-info { padding: 12px; }
       .card-bottom { flex-direction: column; gap: 1px; }
 
@@ -207,8 +205,9 @@
         <ul class="art-grid">
           <li>
               <article class="art-card" id="original-these-are-the-days" aria-labelledby="original-these-are-the-days-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/these-are-the-days-front.webp" width="2000" height="2000" alt="Straight-on view of These are the Days in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/these-are-the-days-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-these-are-the-days-title">These are the Days</h3>
@@ -222,8 +221,9 @@
             </li>
           <li>
               <article class="art-card" id="original-around-the-bend" aria-labelledby="original-around-the-bend-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel landscape" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/around-the-bend-front.webp" width="2000" height="2000" alt="Straight-on view of Around the Bend in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/around-the-bend-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-around-the-bend-title">Around the Bend</h3>
@@ -237,8 +237,9 @@
             </li>
           <li>
               <article class="art-card" id="original-turbulence" aria-labelledby="original-turbulence-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel landscape" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/turbulence-front.webp" width="2000" height="2000" alt="Straight-on view of Turbulence in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/turbulence-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-turbulence-title">Turbulence</h3>
@@ -252,8 +253,9 @@
             </li>
           <li>
               <article class="art-card" id="original-into-the-expanse" aria-labelledby="original-into-the-expanse-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/into-the-expanse-front.webp" width="2000" height="2000" alt="Straight-on view of Into the Expanse in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/into-the-expanse-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-into-the-expanse-title">Into the Expanse</h3>
@@ -267,8 +269,9 @@
             </li>
           <li>
               <article class="art-card" id="original-between-branches" aria-labelledby="original-between-branches-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/between-branches-front.webp" width="2000" height="2000" alt="Straight-on view of Between Branches in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/between-branches-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-between-branches-title">Between Branches</h3>
@@ -282,8 +285,9 @@
             </li>
           <li>
               <article class="art-card" id="original-hidden-places" aria-labelledby="original-hidden-places-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/hidden-places-front.webp" width="2000" height="2000" alt="Straight-on view of Hidden Places in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/hidden-places-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-hidden-places-title">Hidden Places</h3>
@@ -297,8 +301,9 @@
             </li>
           <li>
               <article class="art-card" id="original-in-the-valley" aria-labelledby="original-in-the-valley-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/in-the-valley-front.webp" width="2000" height="2000" alt="Straight-on view of In the Valley in its maple frame." loading="lazy" decoding="async">
+                  <img src="assets/rediscovering-home-listings/in-the-valley-angle.webp" width="2000" height="2000" alt="" loading="lazy" decoding="async" class="art-angle">
                 </div>
                 <div class="card-info">
                   <h3 id="original-in-the-valley-title">In the Valley</h3>
@@ -312,8 +317,8 @@
             </li>
           <li>
               <article class="art-card" id="original-standing-tall" aria-labelledby="original-standing-tall-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-5825-960.jpg" width="960" height="1201" alt="Lake Agnes, an oil painting of mountain slopes and trees reflected in still water." loading="lazy" decoding="async" srcset="assets/rediscovering-home-5825-480.jpg 480w, assets/rediscovering-home-5825-960.jpg 960w, assets/rediscovering-home-5825-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="original-standing-tall-title">Standing Tall</h3>
@@ -326,8 +331,8 @@
             </li>
           <li>
               <article class="art-card" id="original-larches-in-the-cirque" aria-labelledby="original-larches-in-the-cirque-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel square" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-5832-960.jpg" width="960" height="964" alt="Oil painting of golden trees on a mountainside beneath a purple sky." loading="lazy" decoding="async" srcset="assets/rediscovering-home-5832-480.jpg 480w, assets/rediscovering-home-5832-960.jpg 960w, assets/rediscovering-home-5832-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="original-larches-in-the-cirque-title">Larches in the Cirque</h3>
@@ -340,8 +345,8 @@
             </li>
           <li>
               <article class="art-card" id="original-garden-of-time" aria-labelledby="original-garden-of-time-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-5828-960.jpg" width="960" height="1208" alt="Oil painting of a rocky forest stream surrounded by green and golden foliage." loading="lazy" decoding="async" srcset="assets/rediscovering-home-5828-480.jpg 480w, assets/rediscovering-home-5828-960.jpg 960w, assets/rediscovering-home-5828-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="original-garden-of-time-title">Garden of Time</h3>
@@ -354,8 +359,8 @@
             </li>
           <li>
               <article class="art-card" id="original-reflections-in-purple" aria-labelledby="original-reflections-in-purple-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-5830-960.jpg" width="960" height="1212" alt="Oil painting of a wooden footbridge over a turquoise river beneath mountain peaks." loading="lazy" decoding="async" srcset="assets/rediscovering-home-5830-480.jpg 480w, assets/rediscovering-home-5830-960.jpg 960w, assets/rediscovering-home-5830-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="original-reflections-in-purple-title">Reflections in Purple</h3>
@@ -368,8 +373,8 @@
             </li>
           <li>
               <article class="art-card" id="original-by-still-waters" aria-labelledby="original-by-still-waters-title" data-format="original">
-                <div class="wf-media">
-                  <span class="panel portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-by-still-waters-960.jpg" width="960" height="1103" alt="By Still Waters, an oil painting of turquoise mountain peaks above a green valley and blue water." loading="lazy" decoding="async" srcset="assets/rediscovering-home-by-still-waters-480.jpg 480w, assets/rediscovering-home-by-still-waters-960.jpg 960w, assets/rediscovering-home-by-still-waters-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="original-by-still-waters-title">By Still Waters</h3>
@@ -400,8 +405,8 @@
         <ul class="art-grid">
           <li>
               <article class="art-card" id="print-standing-tall" aria-labelledby="print-standing-tall-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/standing-tall-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of Standing Tall." loading="lazy" decoding="async">
                 </div>
                 <div class="card-info">
                   <h3 id="print-standing-tall-title">Standing Tall</h3>
@@ -415,8 +420,8 @@
             </li>
           <li>
               <article class="art-card" id="print-these-are-the-days" aria-labelledby="print-these-are-the-days-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/these-are-the-days-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of These are the Days." loading="lazy" decoding="async">
                 </div>
                 <div class="card-info">
                   <h3 id="print-these-are-the-days-title">These are the Days</h3>
@@ -430,8 +435,8 @@
             </li>
           <li>
               <article class="art-card" id="print-into-the-expanse" aria-labelledby="print-into-the-expanse-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/into-the-expanse-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of Into the Expanse." loading="lazy" decoding="async">
                 </div>
                 <div class="card-info">
                   <h3 id="print-into-the-expanse-title">Into the Expanse</h3>
@@ -445,8 +450,8 @@
             </li>
           <li>
               <article class="art-card" id="print-garden-of-time" aria-labelledby="print-garden-of-time-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/garden-of-time-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of Garden of Time." loading="lazy" decoding="async">
                 </div>
                 <div class="card-info">
                   <h3 id="print-garden-of-time-title">Garden of Time</h3>
@@ -460,8 +465,8 @@
             </li>
           <li>
               <article class="art-card" id="print-reflections-in-purple" aria-labelledby="print-reflections-in-purple-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper portrait" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/reflections-in-purple-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of Reflections in Purple." loading="lazy" decoding="async">
                 </div>
                 <div class="card-info">
                   <h3 id="print-reflections-in-purple-title">Reflections in Purple</h3>
@@ -475,8 +480,8 @@
             </li>
           <li>
               <article class="art-card" id="print-turbulence" aria-labelledby="print-turbulence-title" data-format="print">
-                <div class="wf-media">
-                  <span class="paper landscape" aria-hidden="true"></span>
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-5845-960.jpg" width="960" height="765" alt="Oil painting of a waterfall cascading over warm brown rocks." loading="lazy" decoding="async" srcset="assets/rediscovering-home-5845-480.jpg 480w, assets/rediscovering-home-5845-960.jpg 960w, assets/rediscovering-home-5845-1440.jpg 1440w" sizes="(max-width: 360px) 88vw, (max-width: 800px) 44vw, 400px">
                 </div>
                 <div class="card-info">
                   <h3 id="print-turbulence-title">Turbulence</h3>
