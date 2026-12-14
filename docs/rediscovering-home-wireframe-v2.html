@@ -46,9 +46,9 @@
       color: white;
     }
     .collection-cover { align-items: end; min-height: clamp(34rem, 76svh, 52rem); }
-    .cover-art, .image-band::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cover-art, .collection-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
     .cover-art { z-index: -2; object-fit: cover; object-position: 50% 40%; }
-    .image-band::before {
+    .collection-cover::before {
       content: "";
       z-index: -1;
       background: linear-gradient(90deg, rgb(19 24 25 / 74%), transparent 83%),
@@ -76,13 +76,12 @@
       text-align: center;
     }
     .collection-story .cover-art { object-position: center 53%; }
-    .collection-story::before { background: rgb(17 22 25 / 62%); }
-    .collection-story blockquote {
+    .collection-story p {
       max-width: 34ch;
       margin: 0 auto;
       font: 400 clamp(1.2rem, 2.5vw, 2rem)/1.5 YoungSerif, Georgia, serif;
+      text-shadow: 0 1px 4px rgb(17 22 25 / 90%), 0 2px 10px rgb(17 22 25 / 65%);
     }
-    .collection-story blockquote p + p { margin-top: 1em; }
     .prints-band { background: #d3c7f3; }
     .print-intro { margin-bottom: 24px; }
     .print-intro p { max-width: 43ch; margin-top: 12px; font-size: clamp(1rem, 1.35vw, 1.125rem); }
@@ -148,7 +147,7 @@
     @media (max-width: 540px) {
       .collection-cover { min-height: clamp(32rem, 75svh, 44rem); }
       .collection-cover .cover-art { object-position: 62% 40%; }
-      .image-band::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
+      .collection-cover::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
       .dates { gap: .15rem .8rem; }
       .formats { gap: 6px; }
       .formats a { padding: .65rem .85rem; }
@@ -381,10 +380,7 @@
              sizes="100vw" width="1440" height="1818" loading="lazy"
              alt="Reflections in Purple, an oil painting of a footbridge and mountain peaks at Cascade Ponds.">
         <div class="wrapper">
-          <blockquote>
-            <p>“In 2025, after living in central Alberta most of my life, I moved closer to family and the Rocky Mountains. I took my easel outdoors to get to know the landscapes I’d grown up with, now officially home.</p>
-            <p>Rediscovering Home is about seeing the familiar with new eyes and a grateful heart.”</p>
-          </blockquote>
+          <p>The Rediscovering Home collection is about seeing the familiar with new eyes and a grateful heart.</p>
         </div>
       </section>
       <section id="prints" class="gallery prints-band" aria-labelledby="prints-title">
