@@ -24,17 +24,17 @@ Both pages use GT Walsheim Pro for sans-serif text. On the launch page, Young Se
 | --- | --- | --- | --- |
 | Main title | Young Serif Regular, 400 | `clamp(2rem, 3.5vw, 3rem)` / 1.12 | `h1` |
 | Hero description | GT Walsheim Pro Regular, 400 | `clamp(1.125rem, 2.1vw, 1.5rem)` / 1.5 | `.cover-copy > p` |
-| Story over *Reflections in Purple* | Young Serif Brand Regular, 400 | `clamp(1.5rem, 8vw, 3.5rem)` / 1.3 | `.collection-story p` |
+| Story over *Reflections in Purple* | Young Serif Brand Regular, 400 | `clamp(1.275rem, 6.8vw, 2.975rem)` / 1.05 | `.collection-story p` |
 | Originals, Prints, and Stationery headings | GT Walsheim Pro Bold, 700 | `clamp(28px, 3.2vw, 42px)` / 1.1 | `.gallery h2` |
 | Print description | GT Walsheim Pro Regular, 400 | `clamp(1rem, 1.35vw, 1.125rem)` / 1.5 | `.print-intro p` |
 | Art card titles | GT Walsheim Pro Bold, 700 | 18px / 1.1 | `.art-card h3` |
 | Art card location, price, status, and link | GT Walsheim Pro Regular, 400 | 13px / 1.5 | `.location`, `.card-bottom`, `.sold-note` |
-| Hero links and release dates | GT Walsheim Pro Regular, 400 | 0.875rem / 1.5 | `.formats a`, `.dates` |
+| Hero links | GT Walsheim Pro Regular, 400 | 1rem / 1.5 | `.formats a` |
 | Stationery tagline | GT Walsheim Pro Regular, 400 | 1.2rem / 1.4 | `.stationery-intro p` |
 | Stationery links | GT Walsheim Pro Regular, 400 | 1.15rem / 1.35 | `.stationery-grid a` |
 | Shipping heading and details | GT Walsheim Pro | Heading 23px / 1.15 at 700. Details 14px / 1.5 with 700 labels. | `.delivery h2`, `.delivery dl`, `.delivery dt` |
 
-The story reaches 3.5rem, equivalent to 42pt or 56px with a 16px root. It scales down on narrow screens and uses a maximum line width of `34ch`. Its exact brand file is [Your Young Serif Regular webfont](../public/assets/young-serif-brand-regular.woff2). The hero and portfolio load the existing [Young Serif webfont](../public/assets/youngserif.woff2).
+The story reaches 2.975rem, equivalent to 47.6px with a 16px root. It scales down on narrow screens and uses a maximum line width of `34ch`. Its exact brand file is [Your Young Serif Regular webfont](../public/assets/young-serif-brand-regular.woff2). The hero and portfolio load the existing [Young Serif webfont](../public/assets/youngserif.woff2).
 
 ### Portfolio and shared type
 
@@ -56,8 +56,8 @@ Headings use their natural letter spacing. Section headings and navigation label
 | Ink | `#191919` | Collection text and footer text |
 | Site ink | `#171518` | Portfolio body and main nav |
 | Canvas | `#f7f7f5` | Collection and shipping background |
-| White | `#ffffff` | Stationery, art cards, portfolio canvas, and the main nav |
-| Lavender | `#d3c7f3` | Prints section and portfolio newsletter |
+| White | `#ffffff` | Stationery, art cards, portfolio canvas, and portfolio nav |
+| Lavender | `#d3c7f3` | Launch hero, launch nav, Prints section, and portfolio newsletter |
 | Olive | `#babc63` | Nature’s Dance band. This is its rendered color in homepage CSS. |
 | Coral | `#ff9696` | Collection and portfolio footers |
 | Pale lavender | `#f7f4fc` | Portfolio FAQ |
@@ -70,16 +70,16 @@ Headings use their natural letter spacing. Section headings and navigation label
 | --- | --- | --- |
 | Collection page width | Content tops out at 1,392px with side padding of `clamp(20px, 6vw, 84px)`. Artwork and section backgrounds can extend to both edges. | `.wrapper`, `--gutter` |
 | Sections | Gallery padding is `clamp(40px, 6vw, 84px)` on top and bottom. The Prints and Stationery headers sit 24px above their grids. | `.gallery`, `.print-intro`, `.stationery-intro` |
-| Hero | White split layout with the copy on the left and a tall photo of Kimber holding *Into the Expanse* on the right. The photo tilts 7° and overlaps the Originals section. At 700px and below, the photo sits below the copy. | `.cover-layout`, `.cover-copy`, `.cover-portrait` |
+| Hero | Lavender split layout with the copy on the left and a tall photo of Kimber holding *Into the Expanse* on the right. The photo tilts 7° and overlaps the Originals section. At 700px and below, the photo sits below the copy. | `.cover-layout`, `.cover-copy`, `.cover-portrait` |
 | Story | Centered text over full-width *Reflections in Purple*. The image has a 3px blur. A single `0 2px 14px rgb(17 22 25 / 35%)` shadow softens the edge of the white text against the image. | `.collection-story`, `.collection-story p` |
 | Artwork grids | Three columns above 800px, two at 800px and below, and one at 360px and below. Gaps are 16px, with 10px at 620px and below. Cards have square image areas, white backgrounds, a 1px border, and 10px corners. | `.art-grid`, `.art-card`, `.art-media`, `.card-info` |
 | Stationery | Two columns with a 24px gap. One column at 540px and below. Images are cropped to 3:2. The card photo and hand-held sticker photo each have one plain-text link below. | `.stationery-grid`, `.sticker-photo` |
 | Shipping | Open section above the footer. Three columns with an 18px gap, then one at 620px and below. | `.delivery`, `.delivery dl` |
-| Header | White with a 106px wordmark and thin dividers between links. The header is capped at 1,280px. It stacks at 700px and below. | `.site-header`, `.wordmark` |
+| Header | Lavender on the launch page and white on Portfolio. Both have a 106px wordmark and thin dividers between links. The header is capped at 1,280px. It stacks at 700px and below. | `.site-header`, `.wordmark` |
 | Footer | Full-width coral band with copyright, Instagram, and YouTube. Side padding is `clamp(24px, 6.7vw, 120px)`. Vertical padding is 45px, or 35px at 700px and below. | `.site-footer` |
 | Portfolio | Nature’s Dance uses a three-image row. Printmaking uses a three-column grid. Both stack at 700px and below. Sketchbooks uses a horizontal carousel. | `.nature .triptych`, `.print-grid`, `.sketchbook-gallery` in homepage CSS |
 
-The hero uses olive-outlined buttons with 6px corners. Art cards use underlined actions. Stationery links have no underline. The launch preview shows 12 originals and 9 prints. Originals show a straight-on framed view and switch to an angled view on hover on devices with a mouse or trackpad. The Sold label appears on sold cards. Available originals also switch when their shop button receives keyboard focus. Eight print cards use the supplied mockups, and Turbulence uses its artwork JPG. Print images zoom to 104% on hover when reduced motion is off. The art card buttons open preview dialogs. The stationery links lead to Shopify listings.
+The hero uses olive-outlined buttons with 6px corners. Art cards use underlined actions. Stationery links have no underline. The launch preview shows 12 originals and 9 prints. Originals show a straight-on framed view and switch to an angled view on hover on devices with a mouse or trackpad. The Sold label appears on sold cards. Available originals also switch when their shop button receives keyboard focus. Eight print cards use the supplied mockups, and Turbulence uses its artwork JPG. Original and print images zoom to 104% on hover when reduced motion is off. The art card buttons open preview dialogs. The stationery links lead to Shopify listings.
 
 ## Plan an overall tweak
 

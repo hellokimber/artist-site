@@ -16,7 +16,7 @@
   font-weight: 700;
   font-display: swap;
 }
-.header-band { position: relative; z-index: 1; background: #fff; }
+.header-band { position: relative; z-index: 1; background: var(--lavender, #fff); }
 .site-header {
   margin-inline: auto;
   display: flex;
