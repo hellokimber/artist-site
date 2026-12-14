@@ -83,14 +83,8 @@
       font: 400 clamp(1.2rem, 2.5vw, 2rem)/1.5 YoungSerif, Georgia, serif;
     }
     .collection-story blockquote p + p { margin-top: 1em; }
-    .prints-band { padding-top: 0; background: #d3c7f3; }
-    .print-intro {
-      align-items: center;
-      min-height: clamp(19rem, 34vw, 32rem);
-      margin-bottom: clamp(28px, 4vw, 56px);
-      padding-block: 3rem;
-    }
-    .print-intro .cover-art { object-position: center 86%; }
+    .prints-band { background: #d3c7f3; }
+    .print-intro { margin-bottom: 24px; }
     .print-intro p { max-width: 43ch; margin-top: 12px; font-size: clamp(1rem, 1.35vw, 1.125rem); }
     .stationery-band { background: white; }
     .stationery-intro { margin-bottom: 24px; }
@@ -394,17 +388,11 @@
         </div>
       </section>
       <section id="prints" class="gallery prints-band" aria-labelledby="prints-title">
-        <header class="print-intro image-band">
-          <img class="cover-art" src="assets/rediscovering-home-5825-1440.jpg"
-               srcset="assets/rediscovering-home-5825-960.jpg 960w, assets/rediscovering-home-5825-1440.jpg 1440w"
-               sizes="100vw" width="1440" height="1802" loading="lazy"
-               alt="Detail of the water and painted reflections in Standing Tall.">
-          <div class="wrapper">
+        <div class="wrapper">
+          <header class="print-intro">
             <h2 id="prints-title">Prints</h2>
             <p>Fine art prints for when you want a bold impact on your walls. Sizes range from 16 x 20 inches to 24 x 36 inches.</p>
-          </div>
-        </header>
-        <div class="wrapper">
+          </header>
         <ul class="art-grid">
           <li>
               <article class="art-card" id="print-standing-tall" aria-labelledby="print-standing-tall-title" data-format="print">
