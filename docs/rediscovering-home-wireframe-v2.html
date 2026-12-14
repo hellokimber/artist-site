@@ -54,24 +54,23 @@
     .collection-cover { align-items: end; min-height: clamp(34rem, 76svh, 52rem); }
     .cover-art, .collection-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
     .cover-art { z-index: -2; object-fit: cover; object-position: 50% 40%; }
+    .collection-cover .cover-art { object-position: 25% 76%; }
     .collection-cover::before {
       content: "";
       z-index: -1;
-      background: linear-gradient(90deg, rgb(19 24 25 / 74%), transparent 83%),
-                  linear-gradient(0deg, rgb(18 22 22 / 62%), transparent 60%);
+      background: linear-gradient(270deg, rgb(19 24 25 / 72%), transparent 65%),
+                  linear-gradient(0deg, rgb(18 22 22 / 55%), transparent 60%);
     }
-    .cover-copy { padding-block: clamp(3rem, 6vw, 6rem); }
+    .cover-copy { display: grid; justify-content: end; padding-block: clamp(3rem, 6vw, 6rem); }
     h1 { font: 400 clamp(2.25rem, 5.8vw, 5.75rem)/1.04 YoungSerif, Georgia, serif; }
     h1 span { display: block; }
     .cover-copy > p:not([class]) { max-width: 36ch; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1.4rem clamp(1.75rem, 3vw, 2.5rem); }
+    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
     .formats a { padding: .7rem 1.15rem; border: 1px solid white; border-radius: 100px; font-size: .875rem; text-decoration: none; }
     .formats a:first-child { color: var(--ink); background: white; }
     .formats a:last-child { background: rgb(15 18 17 / 58%); }
     .formats a:hover { text-decoration: underline; }
     .formats a:focus-visible { outline-color: white; }
-    .dates { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .875rem; }
-    .dates time { white-space: nowrap; }
 
     .art-card { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
     .gallery { padding-block: clamp(40px, 6vw, 84px); font-size: 14px; }
@@ -80,8 +79,9 @@
       min-height: clamp(27rem, 44vw, 38rem);
       padding-block: clamp(3.5rem, 8vw, 7rem);
       text-align: center;
+      overflow: hidden;
     }
-    .collection-story .cover-art { object-position: center 53%; }
+    .collection-story .cover-art { object-position: center 53%; filter: blur(3px); transform: scale(1.025); }
     .collection-story p {
       max-width: 34ch;
       margin: 0 auto;
@@ -103,12 +103,16 @@
 
     .art-grid { display: grid; list-style: none; padding: 0; margin: 0; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .art-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
-    .art-media { position: relative; aspect-ratio: 1; background: #f5f5f7; border-bottom: 1px solid #e5e5e7; }
+    .art-media { position: relative; aspect-ratio: 1; overflow: hidden; background: #f5f5f7; border-bottom: 1px solid #e5e5e7; }
     .art-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .art-media .art-angle { display: none; }
     @media (hover: hover) and (pointer: fine) {
       .art-media .art-angle { display: block; opacity: 0; }
       .art-card:hover .art-angle, .art-card:focus-within .art-angle { opacity: 1; }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      #prints .art-media img { transition: transform 220ms ease-out; }
+      #prints .art-card:hover .art-media img { transform: scale(1.04); }
     }
 
     .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 5px; padding: 16px; }
@@ -151,10 +155,10 @@
 
     }
     @media (max-width: 540px) {
-      .collection-cover { min-height: clamp(32rem, 75svh, 44rem); }
-      .collection-cover .cover-art { object-position: 62% 40%; }
-      .collection-cover::before { background: linear-gradient(0deg, rgb(15 21 22 / 90%), rgb(15 21 22 / 65%) 49%, transparent 92%); }
-      .dates { gap: .15rem .8rem; }
+      .collection-cover { min-height: clamp(34rem, 85svh, 44rem); background: #262b29; }
+      .collection-cover .cover-art { height: 70%; object-position: 45% 55%; }
+      .collection-cover::before { background: linear-gradient(0deg, #262b29 30%, rgb(38 43 41 / 78%) 43%, transparent 62%); }
+      .cover-copy { justify-content: start; }
       .formats { gap: 6px; }
       .formats a { padding: .65rem .85rem; }
 
@@ -183,10 +187,10 @@
   </div>
     <main id="collection">
       <section class="collection-cover image-band" aria-labelledby="collection-title">
-        <img class="cover-art" src="assets/rediscovering-home-5825-1440.jpg"
-             srcset="assets/rediscovering-home-5825-960.jpg 960w, assets/rediscovering-home-5825-1440.jpg 1440w"
-             sizes="100vw" width="1440" height="1802" fetchpriority="high"
-             alt="Standing Tall, an oil painting of golden larches and mountains reflected in Lake Agnes.">
+        <img class="cover-art" src="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-1920.jpg"
+             srcset="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-960.jpg 960w, assets/rediscovering-home-listings/kimber-holding-into-the-expanse-1920.jpg 1920w"
+             sizes="(max-width: 540px) max(100vw, 37rem), 100vw" width="1920" height="1280" fetchpriority="high"
+             alt="Kimber Helm holding her framed oil painting Into the Expanse.">
         <div class="cover-copy wrapper">
           <h1 id="collection-title">Rediscovering <span>Home</span></h1>
           <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
@@ -194,10 +198,6 @@
             <a href="#originals">Original paintings</a>
             <a href="#prints">Fine Art Prints</a>
           </nav>
-          <p class="dates">
-            <span>Newsletter access <time datetime="2026-12-14">Dec 14</time></span>
-            <span>Public release <time datetime="2026-12-15">Dec 15, 2026</time></span>
-          </p>
         </div>
       </section>
       <section id="originals" class="gallery wrapper" aria-labelledby="originals-title">
@@ -493,6 +493,51 @@
                 </div>
               </article>
             </li>
+          <li>
+              <article class="art-card" id="print-around-the-bend" aria-labelledby="print-around-the-bend-title" data-format="print">
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/around-the-bend-print-20x16.webp" width="3000" height="3000" alt="20 × 16-inch fine art print of Around the Bend." loading="lazy" decoding="async">
+                </div>
+                <div class="card-info">
+                  <h3 id="print-around-the-bend-title">Around the Bend</h3>
+                  <p class="location">Lake Minnewanka</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Around the Bend">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-larches-in-the-cirque" aria-labelledby="print-larches-in-the-cirque-title" data-format="print">
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/larches-in-the-cirque-print-18x24.webp" width="3000" height="3000" alt="18 × 24-inch fine art print of Larches in the Cirque." loading="lazy" decoding="async">
+                </div>
+                <div class="card-info">
+                  <h3 id="print-larches-in-the-cirque-title">Larches in the Cirque</h3>
+                  <p class="location">Peter Lougheed Provincial Park</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for Larches in the Cirque">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li>
+              <article class="art-card" id="print-in-the-valley" aria-labelledby="print-in-the-valley-title" data-format="print">
+                <div class="art-media">
+                  <img src="assets/rediscovering-home-listings/in-the-valley-print-16x20.webp" width="3000" height="3000" alt="16 × 20-inch fine art print of In the Valley." loading="lazy" decoding="async">
+                </div>
+                <div class="card-info">
+                  <h3 id="print-in-the-valley-title">In the Valley</h3>
+                  <p class="location">Bar U Ranch</p>
+                  <div class="card-bottom">
+                    <span>From $175 CAD</span>
+                    <button type="button" aria-haspopup="dialog" aria-label="Choose a size for In the Valley">Choose a size</button>
+                  </div>
+                </div>
+              </article>
+            </li>
         </ul>
         </div>
       </section>
@@ -517,8 +562,8 @@
       <aside id="delivery" class="delivery wrapper" aria-labelledby="delivery-title">
         <h2 id="delivery-title">Shipping, pickup &amp; gifts</h2>
         <dl>
-          <div><dt>Shipping</dt><dd>Originals ship in mid to late December. Prints are made to order. Please allow 5 to 10 business days for fulfillment.</dd></div>
-          <div><dt>Local orders</dt><dd>Pickup in South Calgary or Okotoks can be arranged on request for $5.</dd></div>
+          <div><dt>Shipping</dt><dd>Originals and prints will ship early to mid January. Please allow 2 to 3 weeks for fulfillment.</dd></div>
+          <div><dt>Local orders</dt><dd>Local meetup in South Calgary or Okotoks can be arranged on request for $10.</dd></div>
           <div><dt>Giving it as a gift?</dt><dd>A printable gift announcement can go under the tree before the artwork arrives.</dd></div>
         </dl>
       </aside>
