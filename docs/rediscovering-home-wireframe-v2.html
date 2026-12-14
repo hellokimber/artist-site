@@ -51,29 +51,61 @@
       background: #393b36;
       color: white;
     }
-    .collection-cover { align-items: end; min-height: clamp(34rem, 76svh, 52rem); }
-    .cover-art, .collection-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .cover-art { z-index: -2; object-fit: cover; object-position: 50% 40%; }
-    .collection-cover .cover-art { object-position: 25% 76%; }
-    .collection-cover::before {
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }
+    .collection-cover { position: relative; background: #fff; }
+    .collection-cover::after {
       content: "";
-      z-index: -1;
-      background: linear-gradient(270deg, rgb(19 24 25 / 72%), transparent 65%),
-                  linear-gradient(0deg, rgb(18 22 22 / 55%), transparent 60%);
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 40px;
+      height: 28px;
+      background: #fff;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform: translateX(-50%);
     }
-    .cover-copy { display: grid; justify-content: end; padding-block: clamp(3rem, 6vw, 6rem); }
-    h1 { font: 400 clamp(2.25rem, 5.8vw, 5.75rem)/1.04 YoungSerif, Georgia, serif; }
-    h1 span { display: block; }
-    .cover-copy > p:not([class]) { max-width: 36ch; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
-    .formats a { padding: .7rem 1.15rem; border: 1px solid white; border-radius: 100px; font-size: .875rem; text-decoration: none; }
-    .formats a:first-child { color: var(--ink); background: white; }
-    .formats a:last-child { background: rgb(15 18 17 / 58%); }
-    .formats a:hover { text-decoration: underline; }
-    .formats a:focus-visible { outline-color: white; }
+    .cover-layout {
+      max-width: 1280px;
+      margin-inline: auto;
+      padding: 40px clamp(44px, 9vw, 144px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(39%, 362px);
+      gap: clamp(40px, 6vw, 92px);
+      align-items: center;
+    }
+    .cover-copy { padding-block: 44px 72px; }
+    h1 { font: 400 clamp(2rem, 3.5vw, 3rem)/1.12 YoungSerif, Georgia, serif; }
+    .cover-copy > p { max-width: 35ch; margin-top: 1rem; font-size: clamp(1.125rem, 2.1vw, 1.5rem); }
+    .cover-portrait {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 362 / 479;
+      object-fit: cover;
+      object-position: 46% center;
+      margin-bottom: -56px;
+      transform: rotate(7deg);
+      box-shadow: 0 0 30px 10px rgb(0 0 0 / 7%);
+    }
+    .formats { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
+    .formats a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 18px;
+      border: 2px solid #babd63;
+      border-radius: 6px;
+      color: #595d23;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .formats a:hover { background: #babd63; color: var(--ink); }
 
     .art-card { background: #fff; border: 1px solid #d2d2d7; border-radius: 10px; }
     .gallery { padding-block: clamp(40px, 6vw, 84px); font-size: 14px; }
+    #originals { padding-top: clamp(76px, 7vw, 100px); }
     .collection-story {
       place-items: center;
       min-height: clamp(27rem, 44vw, 38rem);
@@ -147,20 +179,16 @@
     @media (max-width: 800px) {
       .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 700px) {
+      .cover-layout { grid-template-columns: 1fr; gap: 30px; padding: 28px var(--gutter) 0; }
+      .cover-copy { padding-block: 0; }
+      .cover-portrait { width: min(70%, 300px); margin: 0 auto -34px; }
+    }
     @media (max-width: 620px) {
       .delivery dl { grid-template-columns: 1fr; }
       .art-grid { gap: 10px; }
       .card-info { padding: 12px; }
       .card-bottom { flex-direction: column; gap: 1px; }
-
-    }
-    @media (max-width: 540px) {
-      .collection-cover { min-height: clamp(34rem, 85svh, 44rem); background: #262b29; }
-      .collection-cover .cover-art { height: 70%; object-position: 45% 55%; }
-      .collection-cover::before { background: linear-gradient(0deg, #262b29 30%, rgb(38 43 41 / 78%) 43%, transparent 62%); }
-      .cover-copy { justify-content: start; }
-      .formats { gap: 6px; }
-      .formats a { padding: .65rem .85rem; }
 
     }
     @media (max-width: 360px) {
@@ -186,18 +214,20 @@
   </header>
   </div>
     <main id="collection">
-      <section class="collection-cover image-band" aria-labelledby="collection-title">
-        <img class="cover-art" src="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-1920.jpg"
-             srcset="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-960.jpg 960w, assets/rediscovering-home-listings/kimber-holding-into-the-expanse-1920.jpg 1920w"
-             sizes="(max-width: 540px) max(100vw, 37rem), 100vw" width="1920" height="1280" fetchpriority="high"
-             alt="Kimber Helm holding her framed oil painting Into the Expanse.">
-        <div class="cover-copy wrapper">
-          <h1 id="collection-title">Rediscovering <span>Home</span></h1>
-          <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
-          <nav class="formats" aria-label="Browse by format">
-            <a href="#originals">Original paintings</a>
-            <a href="#prints">Fine Art Prints</a>
-          </nav>
+      <section class="collection-cover" aria-labelledby="collection-title">
+        <div class="cover-layout">
+          <div class="cover-copy">
+            <h1 id="collection-title">Rediscovering Home</h1>
+            <p>Twelve oil paintings by Kimber Helm, from the foothills of Alberta to its mountain lakes.</p>
+            <nav class="formats" aria-label="Browse by format">
+              <a href="#originals">Original paintings</a>
+              <a href="#prints">Fine Art Prints</a>
+            </nav>
+          </div>
+          <img class="cover-portrait" src="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-960.jpg"
+               srcset="assets/rediscovering-home-listings/kimber-holding-into-the-expanse-960.jpg 960w, assets/rediscovering-home-listings/kimber-holding-into-the-expanse-1920.jpg 1920w"
+               sizes="(max-width: 700px) min(93vw, 595px), min(64vw, 720px)" width="1920" height="1280" fetchpriority="high"
+               alt="Kimber Helm holding her framed oil painting Into the Expanse.">
         </div>
       </section>
       <section id="originals" class="gallery wrapper" aria-labelledby="originals-title">
