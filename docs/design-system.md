@@ -1,6 +1,6 @@
 # Kimberillo website design system
 
-This is the current design reference for the Rediscovering Home launch preview and its portfolio page. The values reflect the v2 branch at `321cdbe`. You can edit this file to propose a set of changes together. The website reads its styles from the CSS files and selectors listed below.
+This is the current design reference for the Rediscovering Home launch preview and its portfolio page. The values reflect the v2 preview. You can edit this file to propose a set of changes together. The website reads its styles from the CSS files and selectors listed below.
 
 ## Where to make overall changes
 
@@ -16,23 +16,23 @@ The two pages share the navigation styling. The launch page and portfolio have s
 
 ## Typography
 
-The launch uses the system sans-serif for body copy, gallery headings, and art cards. Young Serif appears in the launch hero and story. GT Walsheim Pro appears in the navigation, footer, and stationery links. The portfolio uses GT Walsheim Pro for body text and Young Serif for section headings.
+Both pages use GT Walsheim Pro for sans-serif text. On the launch page, Young Serif appears in the hero and story. On the portfolio, it appears in the section headings.
 
 ### Collection launch
 
 | Role | Face and weight | Current size and line height | Selector |
 | --- | --- | --- | --- |
 | Main title | Young Serif Regular, 400 | `clamp(2.25rem, 5.8vw, 5.75rem)` / 1.04 | `h1` |
-| Hero description | System sans, 400 | `clamp(1rem, 1.3vw, 1.15rem)` / 1.5 | `.cover-copy > p:not([class])` |
+| Hero description | GT Walsheim Pro Regular, 400 | `clamp(1rem, 1.3vw, 1.15rem)` / 1.5 | `.cover-copy > p:not([class])` |
 | Story over *Reflections in Purple* | Young Serif Brand Regular, 400 | `clamp(1.5rem, 8vw, 3.5rem)` / 1.3 | `.collection-story p` |
-| Originals, Prints, and Stationery headings | System sans, 600 | `clamp(28px, 3.2vw, 42px)` / 1.1 | `.gallery h2` |
-| Print description | System sans, 400 | `clamp(1rem, 1.35vw, 1.125rem)` / 1.5 | `.print-intro p` |
-| Art card titles | System sans, 600 | 18px / 1.1 | `.art-card h3` |
-| Art card location, price, status, and link | System sans, 400 | 13px / 1.5 | `.location`, `.card-bottom`, `.sold-note` |
-| Hero links and release dates | System sans, 400 | 0.875rem / 1.5 | `.formats a`, `.dates` |
+| Originals, Prints, and Stationery headings | GT Walsheim Pro Bold, 700 | `clamp(28px, 3.2vw, 42px)` / 1.1 | `.gallery h2` |
+| Print description | GT Walsheim Pro Regular, 400 | `clamp(1rem, 1.35vw, 1.125rem)` / 1.5 | `.print-intro p` |
+| Art card titles | GT Walsheim Pro Bold, 700 | 18px / 1.1 | `.art-card h3` |
+| Art card location, price, status, and link | GT Walsheim Pro Regular, 400 | 13px / 1.5 | `.location`, `.card-bottom`, `.sold-note` |
+| Hero links and release dates | GT Walsheim Pro Regular, 400 | 0.875rem / 1.5 | `.formats a`, `.dates` |
 | Stationery tagline | GT Walsheim Pro Regular, 400 | 1.2rem / 1.4 | `.stationery-intro p` |
 | Stationery links | GT Walsheim Pro Regular, 400 | 1.15rem / 1.35 | `.stationery-grid a` |
-| Shipping heading and details | System sans | Heading 23px / 1.15 at 600. Details 14px / 1.5 with 600 labels. | `.delivery h2`, `.delivery dl`, `.delivery dt` |
+| Shipping heading and details | GT Walsheim Pro | Heading 23px / 1.15 at 700. Details 14px / 1.5 with 700 labels. | `.delivery h2`, `.delivery dl`, `.delivery dt` |
 
 The story reaches 3.5rem, equivalent to 42pt or 56px with a 16px root. It scales down on narrow screens and uses a maximum line width of `34ch`. Its exact brand file is [Your Young Serif Regular webfont](../public/assets/young-serif-brand-regular.woff2). The hero and portfolio load the existing [Young Serif webfont](../public/assets/youngserif.woff2).
 

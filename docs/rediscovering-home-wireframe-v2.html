@@ -15,7 +15,7 @@
       --muted: #60625f;
       --hairline: #dcded9;
       --gutter: clamp(20px, 6vw, 84px);
-      font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font: 100%/1.5 Walsheim, Arial, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--canvas); }
@@ -96,8 +96,8 @@
     .stationery-band { background: white; }
     .stationery-intro { margin-bottom: 24px; }
     .stationery-intro p { margin-top: 8px; font: 400 1.2rem/1.4 Walsheim, sans-serif; }
-    .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; }
-    .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 600; }
+    .gallery h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1.1; }
+    .art-card h3 { font-size: 18px; line-height: 1.1; font-weight: 700; }
     .wf-media { display: grid; place-items: center; position: relative; overflow: hidden; background: #f5f5f7; }
     .panel, .paper { display: block; background: #fff; border: 1px solid #86868b; position: relative; }
     .panel::after, .paper::after { content: ""; position: absolute; border: 1px solid #d2d2d7; inset: 4px; background: #f5f5f7; }
@@ -123,9 +123,9 @@
     .stationery-grid a { display: block; width: fit-content; padding-block: 12px; text-decoration: none; font: 400 1.15rem/1.35 Walsheim, sans-serif; }
     @media (max-width: 540px) { .stationery-grid { grid-template-columns: 1fr; } }
     .delivery { padding-block: clamp(40px, 5vw, 72px); }
-    .delivery h2 { font-size: 23px; line-height: 1.15; font-weight: 600; }
+    .delivery h2 { font-size: 23px; line-height: 1.15; font-weight: 700; }
     .delivery dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px 0 0; }
-    .delivery dt { font-weight: 600; margin-bottom: 3px; }
+    .delivery dt { font-weight: 700; margin-bottom: 3px; }
     dd { margin: 0; }
 
     .card-bottom button, dialog button { font: inherit; cursor: pointer; color: var(--ink); background: transparent; }
