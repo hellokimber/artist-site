@@ -35,21 +35,24 @@ export function createHandler({ entrance, collection, launched }) {
     const show = () => asset ? context.next() : respond(collection);
     if (launched) return show();
 
-    const password = Netlify.env.get('EARLY_ACCESS_PASSWORD');
+    const verifier = Netlify.env.get('EARLY_ACCESS_PASSWORD_VERIFIER');
+    const password = verifier === undefined ? Netlify.env.get('EARLY_ACCESS_PASSWORD') : undefined;
     const secret = Netlify.env.get('EARLY_ACCESS_SECRET');
-    const configured = password && secret?.length >= 32;
+    const configured = secret?.length >= 32 && (password || /^[A-Za-z0-9+/]{43}=$/.test(verifier));
     const now = Math.floor(Date.now() / 1000);
     const login = request.method === 'POST' && !asset;
     const value = context.cookies.get(cookie) || '';
     const pass = /^(\d{10})\.([A-Za-z0-9+/]{43}=)$/.exec(value);
     if (configured && (login || pass)) {
-      const auth = await signer(secret, password);
+      const auth = await signer(secret, verifier ?? password);
       if (login) {
         if (request.headers.get('origin') !== url.origin ||
             !request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded') ||
             Number(request.headers.get('content-length')) > 4096) return respond('', 403);
         const attempt = new URLSearchParams(await request.text()).get('password');
-        if (attempt && await auth.verify('login:' + attempt, await auth.sign('login:' + password))) {
+        const passwordAuth = verifier ? await signer(secret, 'password-verifier') : auth;
+        const expected = verifier ?? await auth.sign('login:' + password);
+        if (attempt && await passwordAuth.verify('login:' + attempt, expected)) {
           const expiry = now + lifetime;
           const token = expiry + '.' + await auth.sign('pass:' + expiry);
           headers.set('Set-Cookie', cookie + '=' + token + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' + lifetime);

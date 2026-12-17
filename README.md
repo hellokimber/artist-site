@@ -15,7 +15,7 @@ Netlify runs `node scripts/build-site.mjs` and publishes `dist/`. Without a coll
 Set `COLLECTION_MODE` in Netlify for the build and redeploy after each change.
 
 - Unset or `portfolio` keeps the original site.
-- `early` serves the entrance at / and allows signed visitors to open the collection. Set `EARLY_ACCESS_PASSWORD` and an independent random `EARLY_ACCESS_SECRET` (at least 32 characters, e.g. from `openssl rand -hex 32`) in Netlify with Functions scope. Keep both out of Git. Changing either and redeploying invalidates existing seven-day passes.
+- `early` serves the entrance at / and allows signed visitors to open the collection. Set a random `EARLY_ACCESS_SECRET` of at least 32 characters and `EARLY_ACCESS_PASSWORD_VERIFIER` in Netlify with Functions scope. The verifier is a base64 HMAC-SHA256 of `login:` followed by the shared password, keyed by the UTF-8 JSON array containing the signing secret and the string `password-verifier`. Keep both values out of Git. Changing either and redeploying invalidates existing seven-day passes. Local previews can use `EARLY_ACCESS_PASSWORD` when a verifier has not been configured.
 - `public` opens the collection at the same URL.
 
 Both collection modes build from the v2 draft and portfolio in docs. Include the collection scripts, fonts CSS, field and gallery directories in the deployment commit. The build generates the edge entry point in netlify/edge-functions. Deploy through Netlify's build pipeline. Serving dist alone only previews the entrance and does not enforce access to static assets.

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
 import { createHandler } from './access.mjs';
 
 test('early access requires a valid, unexpired pass for the page and assets', async t => {
@@ -24,8 +25,17 @@ test('early access requires a valid, unexpired pass for the page and assets', as
   assert.equal(await (await get('/', token)).text(), 'paintings');
   assert.equal(await (await get(asset, token)).text(), 'file');
   assert.equal((await get(asset, token.replace(/^\d+/, '9999999999'))).status, 404);
+  env.EARLY_ACCESS_PASSWORD_VERIFIER = createHmac('sha256', JSON.stringify([env.EARLY_ACCESS_SECRET, 'password-verifier']))
+    .update('login:sample').digest('base64');
+  delete env.EARLY_ACCESS_PASSWORD;
+  assert.equal((await login('other')).status, 401);
+  const verified = await login('sample');
+  assert.equal(verified.status, 303);
+  const verifiedToken = verified.headers.get('set-cookie').split(';')[0].slice('__Host-kimberillo='.length);
+  assert.equal(await (await get(asset, verifiedToken)).text(), 'file');
+  assert.equal((await get(asset, token)).status, 404);
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 8 * 86400000 });
-  assert.equal(await (await get('/', token)).text(), 'gate');
+  assert.equal(await (await get('/', verifiedToken)).text(), 'gate');
   delete env.EARLY_ACCESS_SECRET;
   assert.equal((await login('sample')).status, 503);
   const open = createHandler({ ...pages, launched: true });
