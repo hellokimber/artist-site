@@ -1,6 +1,5 @@
 // Each experience accepts a quote and up to two photos, in display order.
 // Field photos use responsive WebP files in /collection/field/. Position sets the crop focus.
-// The homepage uses the In the Valley entry for its ranch feature.
 // Set collector on a sold work to replace the placeholder with a display name.
 const paintings = [
   {
@@ -400,7 +399,6 @@ function renderField(container, work, featured = false) {
     main.src = framedImage(work, 'angle');
     main.alt = work.title + ' in its frame';
   }
-  // Keep the finished painting overlaid on the ranch photograph on the homepage.
   const inset = container.closest('.field-feature');
   if (video?.slot === 'detail') {
     stopVideo = setFieldVideo(second, work, video);
@@ -413,8 +411,8 @@ function renderField(container, work, featured = false) {
   }
   fragment.querySelector('.eyebrow').textContent = work.place;
   const text = fragment.querySelector('blockquote');
-  const story = quote || work.story.replace(' From the Rediscovering Home series, 2025.', '');
-  text.textContent = container.dataset.featureStory || (quote ? '“' + quote + '”' : story);
+  const story = work.story.replace(' From the Rediscovering Home series, 2025.', '');
+  text.textContent = quote ? '“' + quote + '”' : story;
   const link = fragment.querySelector('a');
   if (featured) {
     link.href = '#art/' + work.slug + '/paintings';
