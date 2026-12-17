@@ -1,6 +1,6 @@
 # Kimberillo
 
-Static portfolio for Kimber Helm. HTML, CSS, local fonts, and responsive WebP images. No application runtime, build dependencies, or build command. A small local script enhances the sketchbook gallery with arrow controls; native horizontal scrolling works without JavaScript.
+Static portfolio for Kimber Helm. HTML, CSS, local fonts, and responsive WebP images. The optional collection homepage uses a Netlify Edge Function. The build uses Node.js without package dependencies. A small local script enhances the sketchbook gallery with arrow controls; native horizontal scrolling works without JavaScript.
 
 ## Preview
 
@@ -8,9 +8,19 @@ Run `python3 -m http.server 8765 --directory public` from the repository and ope
 
 ## Netlify
 
-Use `public` as the publish directory and leave the build command empty. The checked-in `netlify.toml` defines this setting, legacy URL redirects, caching, and security headers. Use kimberillo.com as the primary domain. Configure the www hostname as a redirect to the primary domain in Netlify. Confirm domain ownership and DNS before publishing.
+Netlify runs `node scripts/build-site.mjs` and publishes `dist/`. Without a collection mode this copies the existing public site unchanged. The checked-in `netlify.toml` defines this setting, legacy URL redirects, caching, and security headers. Use kimberillo.com as the primary domain. Configure the www hostname as a redirect to the primary domain in Netlify. Confirm domain ownership and DNS before publishing.
 
-The deployment is intentionally limited to `public/`; the older site, original assets, and reconciliation notes remain outside the published directory for reference.
+### Collection launch
+
+Set `COLLECTION_MODE` in Netlify for the build and redeploy after each change.
+
+- Unset or `portfolio` keeps the original site.
+- `early` serves the entrance at / and allows signed visitors to open the collection. Set `EARLY_ACCESS_PASSWORD` and an independent random `EARLY_ACCESS_SECRET` (at least 32 characters, e.g. from `openssl rand -hex 32`) in Netlify with Functions scope. Keep both out of Git. Changing either and redeploying invalidates existing seven-day passes.
+- `public` opens the collection at the same URL.
+
+Both collection modes build from the v2 draft and portfolio in docs. Include the collection scripts, fonts CSS, field and gallery directories in the deployment commit. The build generates the edge entry point in netlify/edge-functions. Deploy through Netlify's build pipeline. Serving dist alone only previews the entrance and does not enforce access to static assets.
+
+Run `node --test launch/access.test.mjs`. On a Netlify preview check the public navigation, direct collection file requests before and after login, and Shopify checkout before sending invitations.
 
 ## Content and provenance
 

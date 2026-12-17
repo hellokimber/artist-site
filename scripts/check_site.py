@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
 
-ROOT = Path(__file__).resolve().parents[1] / 'public'
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / 'public'
 ORIGIN = 'https://kimberillo.com'
 errors = []
 
@@ -72,12 +72,14 @@ for path, doc in pages.items():
     check(doc.select('html')[0].get('lang') == 'en-CA', f'{label}: missing language')
     check(not doc.duplicates, f'{label}: duplicate IDs {doc.duplicates}')
     meta = {a.get('name', a.get('property')): a.get('content') for a in doc.select('meta')}
-    check(bool(meta.get('description')), f'{label}: missing description')
-    check(meta.get('og:url', '').startswith(ORIGIN), f'{label}: bad OG URL')
-    canonical = [a['href'] for a in doc.select('link') if a.get('rel') == 'canonical']
-    check(len(canonical) == 1 and canonical[0] == meta.get('og:url'), f'{label}: canonical and OG mismatch')
-    og_image = meta.get('og:image', '')
-    check(og_image.startswith(ORIGIN) and resolve(og_image).exists(), f'{label}: missing social image')
+    indexable = 'noindex' not in re.split(r'[,\s]+', (meta.get('robots') or '').lower())
+    if indexable:
+        check(bool(meta.get('description')), f'{label}: missing description')
+        check(meta.get('og:url', '').startswith(ORIGIN), f'{label}: bad OG URL')
+        canonical = [a['href'] for a in doc.select('link') if a.get('rel') == 'canonical']
+        check(len(canonical) == 1 and canonical[0] == meta.get('og:url'), f'{label}: canonical and OG mismatch')
+        og_image = meta.get('og:image', '')
+        check(og_image.startswith(ORIGIN) and resolve(og_image).exists(), f'{label}: missing social image')
     for attrs in doc.select('img'):
         check(bool(attrs.get('alt')), f'{label}: missing alt')
         check(all(attrs.get(v, '').isdigit() for v in ('width', 'height')), f'{label}: missing dimensions')
@@ -95,7 +97,8 @@ for path, doc in pages.items():
             fragment = urlsplit(url).fragment
             if fragment and target in pages:
                 check(fragment in pages[target].ids, f'{label}: broken anchor {url}')
-    check(bool(doc.json_blocks), f'{label}: missing JSON-LD')
+    if indexable:
+        check(bool(doc.json_blocks), f'{label}: missing JSON-LD')
     for block in doc.json_blocks:
         try:
             data = json.loads(block)
@@ -116,7 +119,8 @@ for path, doc in pages.items():
 sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls = [n.text for n in sitemap.findall('s:url/s:loc', ns)]
-check(set(urls) == {ORIGIN + p for p in ('/', '/bio/', '/contact/')}, 'Unexpected sitemap URLs')
+check(len(urls) == len(set(urls)), 'Duplicate URLs in sitemap')
+check(set(urls) == {ORIGIN + p for p in ('/', '/bio/', '/contact/', '/portfolio/')}, 'Unexpected sitemap URLs')
 for url in urls:
     check(resolve(url).is_file(), f'Sitemap target missing: {url}')
 check(ORIGIN + '/sitemap.xml' in (ROOT / 'robots.txt').read_text(), 'Missing sitemap in robots.txt')

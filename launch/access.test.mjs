@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHandler } from './access.mjs';
+
+test('early access requires a valid, unexpired pass for the page and assets', async t => {
+  const origin = 'https://example.com';
+  const pages = { entrance: 'gate', collection: 'paintings' };
+  const handler = createHandler(pages);
+  const env = { EARLY_ACCESS_PASSWORD: 'sample', EARLY_ACCESS_SECRET: 'x'.repeat(32) };
+  globalThis.Netlify = { env: { get: key => env[key] } };
+  t.after(() => { delete globalThis.Netlify; });
+  const context = token => ({ cookies: { get: () => token }, next: () => new Response('file') });
+  const get = (path, token) => handler(new Request(origin + path), context(token));
+  const login = password => handler(new Request(origin, {
+    method: 'POST', headers: { origin }, body: new URLSearchParams({ password })
+  }), context());
+  const asset = '/collection/collection-shop.js';
+  assert.equal((await get(asset)).status, 404);
+  assert.equal(await (await get('/index.html')).text(), 'gate');
+  assert.equal((await login('other')).status, 401);
+  const response = await login('sample');
+  assert.equal(response.status, 303);
+  const token = response.headers.get('set-cookie').split(';')[0].slice('__Host-kimberillo='.length);
+  assert.equal(await (await get('/', token)).text(), 'paintings');
+  assert.equal(await (await get(asset, token)).text(), 'file');
+  assert.equal((await get(asset, token.replace(/^\d+/, '9999999999'))).status, 404);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 8 * 86400000 });
+  assert.equal(await (await get('/', token)).text(), 'gate');
+  delete env.EARLY_ACCESS_SECRET;
+  assert.equal((await login('sample')).status, 503);
+  const open = createHandler({ ...pages, launched: true });
+  assert.equal(await (await open(new Request(origin), context())).text(), 'paintings');
+});

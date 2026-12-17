@@ -24,7 +24,7 @@ Both pages use GT Walsheim Pro for sans-serif text. On the launch page, Young Se
 | --- | --- | --- | --- |
 | Main title | Young Serif Regular, 400 | `clamp(2rem, 3.5vw, 3rem)` / 1.12 | `h1` |
 | Hero description | GT Walsheim Pro Regular, 400 | `clamp(1.125rem, 2.1vw, 1.5rem)` / 1.5 | `.cover-copy > p` |
-| Story over *Reflections in Purple* | Young Serif Brand Regular, 400 | `clamp(1.275rem, 6.8vw, 2.975rem)` / 1.05 | `.collection-story p` |
+| Story over *Reflections in Purple* | Young Serif Brand Regular, 400 | `clamp(1rem, 8vw, 2.5rem)` / 1.1 | `.collection-story p` |
 | Originals, Prints, and Stationery headings | GT Walsheim Pro Bold, 700 | `clamp(28px, 3.2vw, 42px)` / 1.1 | `.gallery h2` |
 | Print description | GT Walsheim Pro Regular, 400 | `clamp(1rem, 1.35vw, 1.125rem)` / 1.5 | `.print-intro p` |
 | Art card titles | GT Walsheim Pro Bold, 700 | 18px / 1.1 | `.art-card h3` |
