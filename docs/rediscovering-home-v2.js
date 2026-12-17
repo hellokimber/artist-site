@@ -105,7 +105,7 @@ const paintings = [
         {"file": "garden-of-time-pavilion", "alt": "Kimber beside her easel in the pavilion overlooking the Cascade of Time Gardens.", "position": "50% 62%", "width": 1440}
       ]
     },
-    "story": "There’s a second garden in the pool. The straight trunks and the tall green stems come apart in the ripples below the rocks.",
+    "story": "The Banff Botanic Gardens were a wonderful discovery I made while painting this collection and I'm so glad I did. The profusion of blooms of every sort was so inspiring.",
     "products": {
       "prints": {
         "id": "10545349656641",
