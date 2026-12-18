@@ -268,7 +268,7 @@
     .field-feature .field-detail img { position: static; height: auto; }
     .field-feature .crop { transform: none; }
     .field-gallery { background: #f5f1fc; padding-block: clamp(64px, 7vw, 96px); }
-    .field-gallery .field { grid-template-columns: min(45%, 420px) minmax(0, 1fr); }
+    .field-gallery .field { grid-template-columns: min(45%, 480px) minmax(0, 1fr); }
     .field-gallery .field-main {
       grid-column: 1;
       grid-row: 1 / 3;
@@ -314,12 +314,15 @@
       margin-left: 0;
     }
     .field-gallery .field-copy { background: transparent; }
+    .field-gallery .field-detail { min-height: clamp(240px, calc(55vw - 190px), 440px); }
+    .field-gallery .field-detail img { object-position: center 59%; }
     @media (max-width: 760px) {
       .field, .field-feature .field, .field-gallery .field { grid-template-columns: 1fr; }
       .field-main { grid-row: auto; min-height: 0; aspect-ratio: 5/4; }
       #detail .field-main { aspect-ratio: 4/5; }
       #detail .field-main.wide-photo { aspect-ratio: 4/3; }
       .field-gallery .field-main { grid-area: auto; }
+      .field-gallery .field-detail { min-height: clamp(240px, 72vw, 440px); }
       .field-feature .field { max-width: 420px; margin-inline: auto; }
       .field-feature .field-main { width: 80%; }
       .field-feature .field-detail { inset-inline: auto 0; width: 43%; }
@@ -400,10 +403,10 @@
             <a class="button" href="#paintings">explore the paintings</a>
           </div>
           <div class="hero-photo">
-            <img class="cover-portrait" src="field/kimber-lake-agnes-960.webp"
-                 srcset="field/kimber-lake-agnes-480.webp 480w, field/kimber-lake-agnes-960.webp 960w"
-                 sizes="(max-width: 700px) 70vw, 362px" width="960" height="1707" fetchpriority="high"
-                 alt="Kimber Helm with Standing Tall on her easel beside Lake Agnes.">
+            <img class="cover-portrait" src="field/kimber-bar-u-ranch-960.webp"
+                 srcset="field/kimber-bar-u-ranch-480.webp 480w, field/kimber-bar-u-ranch-960.webp 960w"
+                 sizes="(max-width: 700px) 70vw, 362px" width="960" height="1692" fetchpriority="high"
+                 alt="Kimber Helm painting in the grass near the red buildings at Bar U Ranch.">
           </div>
         </div>
         <a class="hero-arrow" href="#paintings" aria-label="Scroll to the collection"></a>
@@ -425,10 +428,10 @@
               <a href="#art/standing-tall/paintings">View Standing Tall →</a>
             </div>
             <div class="field-detail">
-              <img src="field/standing-tall-mountain-light-1200.webp"
-                   srcset="field/standing-tall-mountain-light-480.webp 480w, field/standing-tall-mountain-light-1200.webp 1200w"
-                   sizes="(max-width: 760px) 90vw, 700px" width="1200" height="675" loading="lazy"
-                   alt="Layers of blue mountain ridges beneath a peach-colored sky.">
+              <img src="field/kimber-lake-agnes-960.webp"
+                   srcset="field/kimber-lake-agnes-480.webp 480w, field/kimber-lake-agnes-960.webp 960w"
+                   sizes="(max-width: 760px) 90vw, 700px" width="960" height="1707" loading="lazy"
+                   alt="Kimber Helm smiling beside Standing Tall on her easel at Lake Agnes.">
             </div>
           </div>
         </div>
