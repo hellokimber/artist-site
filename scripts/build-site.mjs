@@ -1,4 +1,5 @@
 import { readdirSync, renameSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { collectionPages } from './collection-pages.mjs';
 
 const mode = process.env.COLLECTION_MODE || 'portfolio';
 if (!['portfolio', 'early', 'public'].includes(mode)) throw Error('Invalid COLLECTION_MODE');
@@ -46,21 +47,34 @@ const privatePaths = text => text.replaceAll('assets/rediscovering-home-', '/col
   .replaceAll('gallery/', '/collection/gallery/').replaceAll('field/', '/collection/field/');
 for (const dir of ['gallery', 'field']) cpSync('docs/' + dir, 'dist/collection/' + dir, { recursive: true });
 for (const name of collectionAssets) renameSync('dist/assets/' + name, 'dist/collection/' + name);
-for (const file of ['collection-shop.js', 'rediscovering-home-v2.js']) {
-  write('collection/' + file, privatePaths(read('docs/' + file)));
+for (const file of ['collection-artworks.js', 'collection-shop.js', 'rediscovering-home-v2.js']) {
+  const source = privatePaths(read('docs/' + file))
+    .replace("new URL('collection-fonts.css'", "new URL('/collection-fonts.css'");
+  write('collection/' + file, source);
 }
 cpSync('docs/collection-fonts.css', 'dist/collection-fonts.css');
 let collection = privatePaths(collectionSource)
   .replaceAll('"site/', '"/').replace('"portfolio.html"', '"/portfolio/"')
   .replaceAll('https://kimberillo.com/', '/').replace('>about</a>', '>bio</a>')
   .replace('Collection wireframe v2', 'Kimberillo')
+  .replace('<html lang="en-CA">', '<html lang="en-CA" data-storefront>')
+  .replace('src="assets/kimber-wordmark.svg"', 'src="/assets/kimber-wordmark.svg"')
+  .replace('href="collection-fonts.css"', 'href="/collection-fonts.css"')
+  .replace('href="#art/standing-tall/paintings"', 'href="/art/standing-tall/"')
+  .replace('src="collection-artworks.js"', 'src="/collection/collection-artworks.js"')
   .replace('src="collection-shop.js"', 'src="/collection/collection-shop.js"')
   .replace('src="rediscovering-home-v2.js"', 'src="/collection/rediscovering-home-v2.js"');
 if (mode === 'public') collection = collection.replace('<meta name="robots" content="noindex,nofollow">', '');
+const generated = collectionPages(collection);
+if (mode === 'public') {
+  const sitemap = read('dist/sitemap.xml').replace('</urlset>',
+    generated.paths.map(path => `  <url><loc>https://kimberillo.com${path}</loc></url>`).join('\n') + '\n</urlset>');
+  write('sitemap.xml', sitemap);
+}
 mkdirSync('netlify/edge-functions', { recursive: true });
-const pages = { entrance, collection, launched: mode === 'public' };
+const pages = { entrance, collection: generated.collection, artworks: generated.artworks, launched: mode === 'public' };
 writeFileSync(edge, [
   "import { createHandler } from '../../launch/access.mjs';",
-  "export const config = { path: ['/', '/index', '/index.html', '/collection/*'] };",
+  "export const config = { path: ['/', '/index', '/index.html', '/collection/*', '/art/*'] };",
   'export default createHandler(' + JSON.stringify(pages) + ');'
 ].join('\n'));
