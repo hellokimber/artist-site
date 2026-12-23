@@ -13,8 +13,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // Preview the generated Netlify handler, including its security headers.
 async function preview() {
   const edge = await import('../netlify/edge-functions/collection.js');
-  const netlify = await readFile('netlify.toml', 'utf8');
-  const artworkPolicy = netlify.match(/for = "\/art\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/)[1];
+  const netlifyHeaders = await readFile('dist/_headers', 'utf8');
+  const artworkPolicy = netlifyHeaders.match(/\/art\/\*\n  Content-Security-Policy: ([^\n]+)/)[1];
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');

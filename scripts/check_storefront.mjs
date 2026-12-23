@@ -27,7 +27,7 @@ const schema = html => JSON.parse(html.match(/<script type="application\/ld\+jso
 const handler = await build('public');
 assert.equal(paintings.length, 12);
 const homeResponse = await get(handler, '/');
-const artworkPolicy = readFileSync('netlify.toml', 'utf8').match(/for = "\/art\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/)[1];
+const artworkPolicy = readFileSync('dist/_headers', 'utf8').match(/\/art\/\*\n  Content-Security-Policy: ([^\n]+)/)[1];
 assert.equal(artworkPolicy, homeResponse.headers.get('content-security-policy'));
 const home = await homeResponse.text();
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');

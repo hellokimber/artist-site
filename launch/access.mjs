@@ -17,7 +17,7 @@ async function signer(secret, password) {
   };
 }
 
-const policy = [
+export const collectionPolicy = [
   "default-src 'self'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'",
   "img-src 'self' https://cdn.shopify.com data:", "style-src 'self' 'unsafe-inline'",
   "script-src 'self' https://sdks.shopifycdn.com",
@@ -32,7 +32,7 @@ export function createHandler({ entrance, collection, artworks = {}, launched })
     const artwork = /^\/art\/([^/]+)(?:\/(?:paintings|originals|prints|cards|stickers))?\/?$/.exec(url.pathname);
     const artworkPage = artwork && Object.hasOwn(artworks, artwork[1]) ? artworks[artwork[1]] : undefined;
     const headers = new Headers({ 'Cache-Control': 'private, no-store', 'Content-Type': 'text/html; charset=utf-8',
-      'Content-Security-Policy': policy, 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+      'Content-Security-Policy': collectionPolicy, 'Referrer-Policy': 'strict-origin-when-cross-origin' });
     const respond = (html, status = 200) => new Response(request.method === 'HEAD' ? null : html, { headers, status });
     if (url.pathname.startsWith('/art/') && !artworkPage) return context.next();
     const show = () => asset ? context.next() : respond(artworkPage ?? collection);

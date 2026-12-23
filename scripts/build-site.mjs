@@ -1,14 +1,23 @@
 import { readdirSync, renameSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { collectionPages } from './collection-pages.mjs';
+import { collectionPolicy } from '../launch/access.mjs';
 
 const mode = process.env.COLLECTION_MODE || 'portfolio';
 if (!['portfolio', 'early', 'public'].includes(mode)) throw Error('Invalid COLLECTION_MODE');
 const edge = 'netlify/edge-functions/collection.js';
 const read = path => readFileSync(path, 'utf8');
 const write = (path, data) => writeFileSync('dist/' + path, data);
+const staticPolicy = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://app.kit.com; form-action 'self' https://app.kit.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+const policyRule = (path, policy) => `${path}\n  Content-Security-Policy: ${policy}\n`;
 rmSync('dist', { recursive: true, force: true });
 rmSync(edge, { force: true });
 cpSync('public', 'dist', { recursive: true });
+// Netlify applies the last matching CSP header. In the public build use
+// distinct route rules, leaving the more restrictive static policy intact.
+write('_headers', mode === 'public'
+  ? ['/', '/index', '/index.html', '/bio', '/bio/*', '/contact', '/contact/*', '/portfolio', '/portfolio/*', '/404.html', '/assets/*', '/collection/*']
+    .map(path => policyRule(path, staticPolicy)).join('\n') + '\n' + policyRule('/art/*', collectionPolicy)
+  : policyRule('/*', staticPolicy));
 const collectionAssets = readdirSync('dist/assets').filter(name => name.startsWith('rediscovering-home-'));
 if (mode === 'portfolio') {
   rmSync('dist/collection', { recursive: true, force: true });
