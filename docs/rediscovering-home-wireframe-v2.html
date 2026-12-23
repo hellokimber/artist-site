@@ -106,6 +106,7 @@
       text-shadow: 0 2px 14px var(--story-shadow);
     }
     .gallery-head { margin-bottom: clamp(32px, 5vw, 64px); }
+    .gallery-head p { max-width: 62ch; margin-top: 16px; }
     .art-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -191,6 +192,23 @@
     body { line-height: 1.4; }
     .card-info, small { line-height: 1.25; }
     #detail h2 { margin: 32px 0 12px; font-size: 1.5rem; }
+    .artwork-context {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px clamp(24px, 5vw, 80px);
+      margin-top: clamp(48px, 7vw, 96px);
+      padding-top: 24px;
+      border-top: 1px solid var(--divider);
+    }
+    .artwork-context > div { min-width: 0; }
+    #detail .artwork-context h2 { margin-top: 0; }
+    .artwork-context p { max-width: 52ch; }
+    .context-label { margin-top: 20px; font-weight: bold; }
+    .format-links, .related-artworks { list-style: none; padding: 0; margin-block: 10px 20px; }
+    .format-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .related-artworks li + li { margin-top: 16px; }
+    .related-artworks span { display: block; color: #757575; font-size: 14px; }
+    @media (max-width: 760px) { .artwork-context { grid-template-columns: 1fr; } }
     #art-shop { margin-top: 28px; }
     #art-shop fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
     #art-shop legend { font: 400 1.5rem/1.35 YoungSerif, Georgia, serif; margin-bottom: 12px; padding: 0; }

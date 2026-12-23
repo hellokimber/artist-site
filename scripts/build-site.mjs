@@ -1,5 +1,6 @@
 import { readdirSync, renameSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { collectionPages } from './collection-pages.mjs';
+import { collectingPage, enrichExistingPage, llmsIndex, publicSitemap } from './site-discovery.mjs';
 import { collectionPolicy } from '../launch/access.mjs';
 
 const mode = process.env.COLLECTION_MODE || 'portfolio';
@@ -15,17 +16,22 @@ cpSync('public', 'dist', { recursive: true });
 // Netlify applies the last matching CSP header. In the public build use
 // distinct route rules, leaving the more restrictive static policy intact.
 write('_headers', mode === 'public'
-  ? ['/', '/index', '/index.html', '/bio', '/bio/*', '/contact', '/contact/*', '/portfolio', '/portfolio/*', '/404.html', '/assets/*', '/collection/*']
+  ? ['/', '/index', '/index.html', '/bio', '/bio/*', '/contact', '/contact/*', '/portfolio', '/portfolio/*', '/collecting', '/collecting/*', '/404.html', '/assets/*', '/collection/*']
     .map(path => policyRule(path, staticPolicy)).join('\n') + '\n' + policyRule('/art/*', collectionPolicy)
   : policyRule('/*', staticPolicy));
 const collectionAssets = readdirSync('dist/assets').filter(name => name.startsWith('rediscovering-home-'));
 if (mode === 'portfolio') {
+  for (const page of ['bio', 'contact', 'portfolio']) {
+    const path = page + '/index.html';
+    write(path, enrichExistingPage(read('dist/' + path), page));
+  }
   rmSync('dist/collection', { recursive: true, force: true });
   for (const name of collectionAssets) rmSync('dist/assets/' + name, { recursive: true, force: true });
   process.exit(0);
 }
 
-const collectionSource = read('docs/rediscovering-home-wireframe-v2.html');
+let collectionSource = read('docs/rediscovering-home-wireframe-v2.html');
+if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">', '<div class="social"><a href="/collecting/">Collecting guide</a>');
 const footer = collectionSource.match(/<footer class="collection-footer">[\s\S]*?<\/footer>/)[0];
 const entrance = read('launch/entrance.html')
   .replace('</body>', footer + '\n  <script src="/newsletter.js"></script>\n</body>');
@@ -48,7 +54,7 @@ for (const page of ['bio', 'contact', 'portfolio', '404']) {
       .replace('Kimberillo shop', 'collection')
       .replace('<meta name="robots" content="noindex,nofollow">', '');
   }
-  write(output, html.replace(/<footer[\s\S]*?<\/footer>/, footer));
+  write(output, enrichExistingPage(html.replace(/<footer[\s\S]*?<\/footer>/, footer), page));
 }
 
 // Keep the collection HTML out of static hosting, including index.html aliases.
@@ -74,7 +80,7 @@ let collection = privatePaths(collectionSource)
   .replace('src="collection-shop.js"', 'src="/collection/collection-shop.js"')
   .replace('src="rediscovering-home-v2.js"', 'src="/collection/rediscovering-home-v2.js"');
 if (mode === 'public') collection = collection.replace('<meta name="robots" content="noindex,nofollow">', '');
-const generated = collectionPages(collection);
+const generated = collectionPages(collection, mode === 'public');
 if (mode === 'public') {
   // Serve public artwork HTML directly from Netlify's static store. Crawler
   // requests to dynamic edge paths can otherwise receive the collection root.
@@ -85,9 +91,11 @@ if (mode === 'public') {
       write(path + '/index.html', html);
     }
   }
-  const sitemap = read('dist/sitemap.xml').replace('</urlset>',
-    generated.paths.map(path => `  <url><loc>https://kimberillo.com${path}</loc></url>`).join('\n') + '\n</urlset>');
-  write('sitemap.xml', sitemap);
+  mkdirSync('dist/collecting', { recursive: true });
+  const header = entrance.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
+  write('collecting/index.html', collectingPage(header, footer));
+  write('sitemap.xml', publicSitemap());
+  write('llms.txt', llmsIndex());
 }
 mkdirSync('netlify/edge-functions', { recursive: true });
 const paths = ['/', '/index', '/index.html', '/collection/*'];

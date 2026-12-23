@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import paintings from '../docs/collection-artworks.js';
+import { collectionTitle, escape } from './collection-pages.mjs';
 
 const origin = 'https://kimberillo.com';
 const formats = ['paintings', 'originals', 'prints', 'cards', 'stickers'];
@@ -34,8 +35,31 @@ const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 const images = new Set();
 const descriptions = new Set();
 assert.equal(canonical(home), origin + '/');
+assert.equal(meta(home, 'og:title'), escape(collectionTitle));
 assert.ok(meta(home, 'og:description'));
 assert.equal(schema(home).find(node => node['@type'] === 'ItemList').itemListElement.length, 12);
+assert.ok(home.includes('href="/collecting/"'));
+assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+const llms = readFileSync('dist/llms.txt', 'utf8');
+assert.ok(llms.startsWith('# Kimberillo\n'));
+const guide = readFileSync('dist/collecting/index.html', 'utf8');
+assert.equal(canonical(guide), origin + '/collecting/');
+assert.ok(guide.includes('Archival fine art prints'));
+assert.ok(guide.includes('href="/contact/"'));
+assert.ok(llms.includes(origin + '/collecting/'));
+const profile = schema(readFileSync('dist/bio/index.html', 'utf8'));
+assert.equal(profile.find(node => node['@type'] === 'ProfilePage').mainEntity['@id'], origin + '/#artist');
+assert.ok(profile.find(node => node['@type'] === 'Person').sameAs.includes('https://www.instagram.com/kimberillo/'));
+const portfolio = schema(readFileSync('dist/portfolio/index.html', 'utf8'));
+assert.equal(portfolio.filter(node => node['@type'] === 'VisualArtwork').length, 8);
+for (const node of portfolio.filter(node => node['@type'] === 'VisualArtwork')) {
+  assert.ok(existsSync('dist' + new URL(node.image).pathname));
+}
+const robots = readFileSync('dist/robots.txt', 'utf8');
+assert.match(robots, /User-agent: \*\nAllow: \//);
+assert.match(robots, /User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nDisallow: \//);
+assert.match(robots, /User-agent: __usage_ai-training\nDisallow: \//);
+assert.match(robots, /User-agent: Google-Extended\nAllow: \//);
 
 for (const work of paintings) {
   const path = `/art/${work.slug}/`;
@@ -53,11 +77,21 @@ for (const work of paintings) {
   assert.equal(canonical(html), url);
   assert.equal(meta(html, 'og:url'), url);
   assert.equal(meta(html, 'description'), work.description.replaceAll('&', '&amp;'));
-  assert.equal(meta(html, 'og:title'), `${work.title} | Rediscovering Home | Kimberillo`);
+  assert.equal(meta(html, 'og:title'), escape(work.seoTitle));
+  assert.equal(meta(html, 'robots'), 'max-image-preview:large');
   assert.equal(meta(html, 'twitter:title'), meta(html, 'og:title'));
   const image = meta(html, 'og:image');
   assert.equal(image, meta(html, 'twitter:image'));
   assert.ok(existsSync('dist/' + new URL(image).pathname.slice(1)));
+  assert.equal(meta(html, 'og:image:alt'), escape(work.imageAlt));
+  assert.ok(sitemap.includes(`<image:loc>${image}</image:loc>`));
+  assert.ok(llms.includes(`[${work.title}](${url})`));
+  assert.ok(html.includes('id="artwork-context-title"'));
+  for (const slug of work.related) assert.ok(html.includes(`href="/art/${slug}/"`));
+  for (const format of Object.keys(work.products)) {
+    assert.ok(html.includes(`href="${path}${format}/"`));
+    if (format !== 'cards') assert.ok(guide.includes(`href="${path}${format}/"`));
+  }
   assert.ok(Number(meta(html, 'og:image:width')) >= 1200);
   assert.ok(Number(meta(html, 'og:image:height')) >= 630);
   images.add(image);
@@ -67,6 +101,11 @@ for (const work of paintings) {
   assert.equal(artwork.url, url);
   assert.equal(artwork.image, image);
   assert.equal(artwork.creator['@id'], origin + '/#artist');
+  assert.equal(artwork.locationCreated.name, work.place);
+  assert.equal(artwork.locationCreated.address.addressCountry, 'CA');
+  const imageObject = schema(html).find(node => node['@type'] === 'ImageObject');
+  assert.equal(imageObject.contentUrl, image);
+  assert.ok(imageObject.copyrightNotice.includes('Kimber Helm'));
   assert.ok(!('offers' in artwork));
   assert.ok(!html.includes('noindex,nofollow'));
   for (const variant of [path.slice(0, -1), path + 'index.html', ...formats.map(format => path + format + '/')]) {
@@ -80,7 +119,7 @@ for (const work of paintings) {
 }
 assert.equal(images.size, 12);
 assert.equal(descriptions.size, 12);
-assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 17);
 assert.equal((await get(handler, '/art/invalid/')).status, 404);
 assert.equal((await get(handler, '/art/standing-tall/invalid/')).status, 404);
 for (const alias of ['/index', '/index.html']) assert.equal(canonical(await (await get(handler, alias)).text()), origin + '/');
@@ -88,10 +127,12 @@ for (const alias of ['/index', '/index.html']) assert.equal(canonical(await (awa
 // Early access must retain its gate and keep artwork routes out of the sitemap.
 const early = await build('early');
 assert.ok(!existsSync('dist/art'));
+assert.ok(!existsSync('dist/collecting'));
+assert.ok(!existsSync('dist/llms.txt'));
 globalThis.Netlify = { env: { get: () => undefined } };
 const gated = await early(new Request(origin + '/art/standing-tall/'), { ...context, cookies: { get: () => undefined } });
 assert.ok((await gated.text()).includes('Early access'));
 assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('/art/'));
 delete globalThis.Netlify;
 await build('public');
-console.log('PASS: static initial HTML, 12 unique artwork metadata sets, format and index aliases, content security policy, sitemap, HEAD, unknown routes, legacy root aliases and early access.');
+console.log('PASS: 12 unique artwork metadata sets, crawler-friendly image and artist data, collecting guide, robots policy, sitemap and navigation index, route aliases, security policy and early access.');

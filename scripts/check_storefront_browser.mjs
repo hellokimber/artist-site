@@ -109,9 +109,33 @@ async function routeChecks(viewport, exhaustive) {
   await assertArtwork(page, paintings[0], 'prints');
   await page.goto(origin + '/art/standing-tall/?format=stickers&fbclid=sample', { waitUntil: 'domcontentloaded' });
   await assertArtwork(page, paintings[0], 'stickers');
+  await page.goto(origin + '/collecting/' + tracking, { waitUntil: 'domcontentloaded' });
+  assert.equal(await page.locator('h1').textContent(), 'Collecting Kimberillo art');
+  await page.locator('.collecting-intro img').evaluate(image => image.decode());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'Collecting guide horizontal overflow');
+  const printLink = page.locator('a[href^="/art/standing-tall/prints/"]').first();
+  assert.equal(await printLink.getAttribute('href'), '/art/standing-tall/prints/' + tracking);
+  await printLink.click();
+  await page.waitForURL(origin + '/art/standing-tall/prints/' + tracking);
+  await assertArtwork(page, paintings[0], 'prints');
   assert.deepEqual(errors, []);
   await context.close();
   console.log(`PASS: ${viewport.width}px gallery, navigation, tracking, ${12 * (exhaustive ? 7 : 3)} artwork/legacy links and format UI.`);
+}
+
+async function noScriptChecks() {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(origin + '/');
+  assert.equal(await page.locator('.art-card').count(), 12);
+  await page.locator('.art-card').first().click();
+  assert.equal(await page.locator('#art-title').textContent(), paintings[0].title);
+  assert.ok(await page.locator('.artwork-context').isVisible());
+  assert.ok(await page.locator('a[href="/art/standing-tall/prints/"]').isVisible());
+  await page.locator('.artwork-context a[href="/collecting/"]').click();
+  assert.equal(await page.locator('h1').textContent(), 'Collecting Kimberillo art');
+  await context.close();
+  console.log('PASS: artwork links, product format links, artwork facts and collecting guide without JavaScript.');
 }
 
 async function commerceChecks() {
@@ -158,6 +182,7 @@ try {
   if (process.env.CHECK_COMMERCE !== 'only') {
     await routeChecks({ width: 1440, height: 900 }, true);
     await routeChecks({ width: 390, height: 844 }, false);
+    await noScriptChecks();
   }
   if (['1', 'only'].includes(process.env.CHECK_COMMERCE)) await commerceChecks();
 } finally {

@@ -444,7 +444,7 @@ const collectionShop = (() => {
   function showSoldOriginal(work) {
     document.getElementById('collector').textContent = work.collector || 'a Private Collector';
     showThumbnails(work.slug, [
-      { src: paintingImage(work, 1440), thumb: paintingImage(work, 480), alt: work.title + ', original painting' },
+      { src: paintingImage(work, 1440), thumb: paintingImage(work, 480), alt: work.imageAlt },
       { src: 'gallery/' + work.slug + '-frame-1080.webp', thumb: 'gallery/' + work.slug + '-frame-360.webp', alt: work.title + ', framed' },
       { src: framedImage(work, 'angle'), thumb: framedImage(work, 'angle'), alt: work.title + ', angled view' }
     ]);
@@ -491,7 +491,7 @@ const collectionShop = (() => {
       controls.replaceChildren();
       delete controls.dataset.product;
       artwork.src = paintingImage(currentWork, 1440);
-      artwork.alt = currentWork.title;
+      artwork.alt = currentWork.imageAlt;
     }
   }
 

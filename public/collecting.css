@@ -1,0 +1,28 @@
+.collecting-guide {
+  max-width: 1160px;
+  padding-block: clamp(36px, 7vw, 84px) 100px;
+}
+
+.collecting-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 7vw, 80px);
+  align-items: center;
+  padding-bottom: clamp(34px, 6vw, 70px);
+}
+
+.collecting-intro h1 { margin-block: 12px 20px; font-size: clamp(38px, 4.5vw, 60px); line-height: 1.12; }
+.collecting-intro p:not(.eyebrow) { max-width: 42ch; font-size: 20px; }
+.collecting-intro .button { margin-top: 24px; }
+.collecting-intro img { width: 100%; height: auto; }
+.collecting-intro figcaption { margin-top: 12px; font-size: 15px; }
+.collecting-guide > section { border-top: 1px solid #aea3bc; padding-block: 32px; }
+.collecting-guide h2 { font-size: clamp(25px, 3vw, 36px); margin-bottom: 16px; }
+.collecting-guide section p { max-width: 68ch; margin-bottom: 16px; }
+.collecting-art-links { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; padding: 0; }
+
+@media (max-width: 700px) {
+  .collecting-intro { grid-template-columns: 1fr; }
+  .collecting-intro figure { max-width: 340px; }
+  .collecting-art-links { display: grid; gap: 10px; }
+}

@@ -130,7 +130,7 @@ if (storefront) {
   for (const link of document.querySelectorAll('a[href="/#top"], a[href="/#paintings"]')) {
     link.href = '/' + location.search + link.hash;
   }
-  for (const link of document.querySelectorAll('a[href^="/art/"]')) {
+  for (const link of document.querySelectorAll('a[href^="/art/"], a[href="/collecting/"]')) {
     link.href = link.pathname + location.search;
   }
 }
@@ -142,7 +142,7 @@ for (const container of document.querySelectorAll('[data-painting]')) {
 function galleryImage(work, view) {
   const image = new Image();
   [image.width, image.height] = view === 'art' ? work.artSize : [1080, 1080];
-  image.alt = '';
+  image.alt = view === 'art' ? work.imageAlt : 'Framed view of ' + work.title;
   image.decoding = 'async';
   image.loading = 'lazy';
   const url = width => `gallery/${work.slug}-${view}-${width}.webp`;
@@ -194,6 +194,7 @@ function renderGallery() {
       function loadFrame() {
         if (media.childElementCount > 1) return;
         const frame = galleryImage(work, 'frame');
+        frame.alt = '';
         frame.className = 'frame-preview';
         frame.addEventListener('load', () => frame.classList.add('loaded'), { once: true });
         media.append(frame);
@@ -221,7 +222,7 @@ artworkFrame.addEventListener('pointermove', event => {
 });
 
 function renderDetail(work, filter) {
-  document.title = work.title + ' | Rediscovering Home | Kimberillo';
+  document.title = work.seoTitle;
   find('#art-title').textContent = work.title;
   find('#place').textContent = 'Painted on location at ' + work.place;
   collectionShop.show(work, filter);
