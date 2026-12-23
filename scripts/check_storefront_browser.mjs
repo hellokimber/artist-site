@@ -12,7 +12,9 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
 // Preview the generated Netlify handler, including its security headers.
 async function preview() {
-  const handler = (await import('../netlify/edge-functions/collection.js')).default;
+  const edge = await import('../netlify/edge-functions/collection.js');
+  const netlify = await readFile('netlify.toml', 'utf8');
+  const artworkPolicy = netlify.match(/for = "\/art\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/)[1];
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -21,14 +23,20 @@ async function preview() {
         if (!file.startsWith(root + sep) && file !== root) return new Response('Not found', { status: 404 });
         try {
           if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-          return new Response(await readFile(file), { headers: { 'Content-Type': types[extname(file)] || 'application/octet-stream' } });
+          const headers = { 'Content-Type': types[extname(file)] || 'application/octet-stream' };
+          if (url.pathname.startsWith('/art/')) {
+            headers['Content-Security-Policy'] = artworkPolicy;
+            headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+          }
+          return new Response(await readFile(file), { headers });
         } catch {
           return new Response('Not found', { status: 404 });
         }
       };
       const request = new Request(url, { method: req.method, headers: req.headers });
-      const response = /^\/(?:index(?:\.html)?$|art\/|collection\/|$)/.test(url.pathname)
-        ? await handler(request, { next }) : await next();
+      const routed = /^\/(?:index(?:\.html)?$|collection\/|$)/.test(url.pathname) ||
+        (url.pathname.startsWith('/art/') && edge.config.path.includes('/art/*'));
+      const response = routed ? await edge.default(request, { next }) : await next();
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) {
@@ -84,6 +92,11 @@ async function routeChecks(viewport, exhaustive) {
     const path = `/art/${work.slug}/`;
     await page.goto(origin + path + tracking, { waitUntil: 'domcontentloaded' });
     await assertArtwork(page, work, 'paintings');
+    if (exhaustive) {
+      await page.goto(origin + '/' + tracking + `#art/${work.slug}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForURL(origin + path + tracking);
+      await assertArtwork(page, work, 'paintings');
+    }
     for (const format of exhaustive ? formats : ['prints', 'cards']) {
       const suffix = format === 'paintings' ? '' : format + '/';
       await page.goto(origin + '/' + tracking + `#art/${work.slug}/${format}`, { waitUntil: 'domcontentloaded' });
@@ -94,9 +107,11 @@ async function routeChecks(viewport, exhaustive) {
   await page.goto(origin + '/?utm_source=regression#art/standing-tall/prints?fbclid=encoded%2Bvalue', { waitUntil: 'domcontentloaded' });
   await page.waitForURL(origin + '/art/standing-tall/prints/?utm_source=regression&fbclid=encoded%2Bvalue');
   await assertArtwork(page, paintings[0], 'prints');
+  await page.goto(origin + '/art/standing-tall/?format=stickers&fbclid=sample', { waitUntil: 'domcontentloaded' });
+  await assertArtwork(page, paintings[0], 'stickers');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(`PASS: ${viewport.width}px gallery, navigation, tracking, ${12 * (1 + (exhaustive ? 5 : 2))} artwork/legacy links and format UI.`);
+  console.log(`PASS: ${viewport.width}px gallery, navigation, tracking, ${12 * (exhaustive ? 7 : 3)} artwork/legacy links and format UI.`);
 }
 
 async function commerceChecks() {

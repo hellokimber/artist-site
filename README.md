@@ -26,7 +26,7 @@ Run `node --test launch/access.test.mjs`. On a Netlify preview check the public 
 
 The public build serves all twelve artwork pages at `/art/<slug>/` with individual titles, descriptions, canonical URLs, social images and structured data. The collection gallery and sitemap include those canonical paths. Format-specific paths such as `/art/standing-tall/prints/` select the corresponding Shopify format and use the artwork's canonical URL. Previously shared `/#art/<slug>/<format>` links resolve to the matching path in the browser, preserving their query parameters. The early-access gate also protects artwork pages until the public launch.
 
-Edit collection records and their SEO descriptions in `docs/collection-artworks.js`. The artwork pages and gallery links are generated from these records during the Netlify build. Shopify remains the source of live pricing and availability.
+Edit collection records and their SEO descriptions in `docs/collection-artworks.js`. The artwork pages and gallery links are generated from these records during the Netlify build. Public artwork pages are static HTML files, while early-access artwork pages are served by the authenticated edge function. Shopify remains the source of live pricing and availability.
 
 Run `node scripts/check_storefront.mjs` to verify the generated pages, route aliases, social metadata, sitemap and early access. With Playwright and Chromium available, `node scripts/check_storefront_browser.mjs` checks desktop and mobile navigation and format selection against the generated public build. Set `CHECK_COMMERCE=1` to also exercise the live Shopify SDK using a temporary cart. Set `STOREFRONT_URL=https://kimberillo.com` to run the browser checks against production. No order is placed by the tests.
 

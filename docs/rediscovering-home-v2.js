@@ -240,7 +240,8 @@ function renderPage(event) {
     location.replace(artworkUrl(legacy, source, fragmentQuery));
     return;
   }
-  const [, pathSlug, pathFormat] = location.pathname.match(/^\/art\/([^/]+)(?:\/([^/]+))?\/?$/) || [];
+  const pathname = location.pathname.replace(/\/index\.html$/, '/');
+  const [, pathSlug, pathFormat] = pathname.match(/^\/art\/([^/]+)(?:\/([^/]+))?\/?$/) || [];
   const work = storefront ? paintings.find(item => item.slug === pathSlug) : legacy;
   const format = storefront ? pathFormat || new URLSearchParams(location.search).get('format') : source;
   for (const section of document.querySelectorAll('main > section')) section.hidden = Boolean(work);

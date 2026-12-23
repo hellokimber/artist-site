@@ -8,7 +8,16 @@ const formats = ['paintings', 'originals', 'prints', 'cards', 'stickers'];
 const context = { next: () => new Response('Not found', { status: 404 }) };
 const build = async mode => {
   execFileSync(process.execPath, ['scripts/build-site.mjs'], { env: { ...process.env, COLLECTION_MODE: mode } });
-  return (await import(`../netlify/edge-functions/collection.js?mode=${mode}`)).default;
+  const edge = await import(`../netlify/edge-functions/collection.js?mode=${mode}`);
+  return (request, context) => {
+    const pathname = new URL(request.url).pathname;
+    if (pathname.startsWith('/art/') && !edge.config.path.includes('/art/*')) {
+      const file = 'dist' + (pathname.endsWith('.html') ? pathname : pathname.replace(/\/?$/, '/index.html'));
+      if (!existsSync(file)) return context.next();
+      return new Response(request.method === 'HEAD' ? null : readFileSync(file), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+    return edge.default(request, context);
+  };
 };
 const get = (handler, path, options) => handler(new Request(origin + path, options), context);
 const meta = (html, key) => html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)">`))?.[1];
@@ -17,7 +26,10 @@ const schema = html => JSON.parse(html.match(/<script type="application\/ld\+jso
 
 const handler = await build('public');
 assert.equal(paintings.length, 12);
-const home = await (await get(handler, '/')).text();
+const homeResponse = await get(handler, '/');
+const artworkPolicy = readFileSync('netlify.toml', 'utf8').match(/for = "\/art\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/)[1];
+assert.equal(artworkPolicy, homeResponse.headers.get('content-security-policy'));
+const home = await homeResponse.text();
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 const images = new Set();
 const descriptions = new Set();
@@ -30,6 +42,7 @@ for (const work of paintings) {
   const url = origin + path;
   assert.ok(home.includes(`href="${path}"`), `Missing crawlable link to ${path}`);
   assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+  assert.ok(existsSync('dist' + path + 'index.html'));
   const response = await get(handler, path);
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /text\/html/);
@@ -56,7 +69,7 @@ for (const work of paintings) {
   assert.equal(artwork.creator['@id'], origin + '/#artist');
   assert.ok(!('offers' in artwork));
   assert.ok(!html.includes('noindex,nofollow'));
-  for (const variant of [path.slice(0, -1), ...formats.map(format => path + format + '/')]) {
+  for (const variant of [path.slice(0, -1), path + 'index.html', ...formats.map(format => path + format + '/')]) {
     const tracked = await get(handler, variant + '?utm_source=meta&fbclid=test%2Bclick&view=framed');
     assert.equal(tracked.status, 200);
     assert.equal(canonical(await tracked.text()), url);
@@ -74,10 +87,11 @@ for (const alias of ['/index', '/index.html']) assert.equal(canonical(await (awa
 
 // Early access must retain its gate and keep artwork routes out of the sitemap.
 const early = await build('early');
+assert.ok(!existsSync('dist/art'));
 globalThis.Netlify = { env: { get: () => undefined } };
 const gated = await early(new Request(origin + '/art/standing-tall/'), { ...context, cookies: { get: () => undefined } });
 assert.ok((await gated.text()).includes('Early access'));
 assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('/art/'));
 delete globalThis.Netlify;
 await build('public');
-console.log('PASS: initial HTML, 12 unique artwork metadata sets, 72 clean/format aliases, sitemap, HEAD, unknown routes, legacy root aliases and early access.');
+console.log('PASS: static initial HTML, 12 unique artwork metadata sets, format and index aliases, content security policy, sitemap, HEAD, unknown routes, legacy root aliases and early access.');

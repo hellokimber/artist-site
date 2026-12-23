@@ -67,14 +67,28 @@ let collection = privatePaths(collectionSource)
 if (mode === 'public') collection = collection.replace('<meta name="robots" content="noindex,nofollow">', '');
 const generated = collectionPages(collection);
 if (mode === 'public') {
+  // Serve public artwork HTML directly from Netlify's static store. Crawler
+  // requests to dynamic edge paths can otherwise receive the collection root.
+  for (const [slug, html] of Object.entries(generated.artworks)) {
+    for (const format of ['', 'paintings', 'originals', 'prints', 'cards', 'stickers']) {
+      const path = ['art', slug, format].filter(Boolean).join('/');
+      mkdirSync('dist/' + path, { recursive: true });
+      write(path + '/index.html', html);
+    }
+  }
   const sitemap = read('dist/sitemap.xml').replace('</urlset>',
     generated.paths.map(path => `  <url><loc>https://kimberillo.com${path}</loc></url>`).join('\n') + '\n</urlset>');
   write('sitemap.xml', sitemap);
 }
 mkdirSync('netlify/edge-functions', { recursive: true });
-const pages = { entrance, collection: generated.collection, artworks: generated.artworks, launched: mode === 'public' };
+const paths = ['/', '/index', '/index.html', '/collection/*'];
+const pages = { entrance, collection: generated.collection, launched: mode === 'public' };
+if (mode === 'early') {
+  paths.push('/art/*');
+  pages.artworks = generated.artworks;
+}
 writeFileSync(edge, [
   "import { createHandler } from '../../launch/access.mjs';",
-  "export const config = { path: ['/', '/index', '/index.html', '/collection/*', '/art/*'] };",
+  'export const config = { path: ' + JSON.stringify(paths) + ' };',
   'export default createHandler(' + JSON.stringify(pages) + ');'
 ].join('\n'));
