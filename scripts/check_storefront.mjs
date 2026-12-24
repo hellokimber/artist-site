@@ -101,10 +101,8 @@ for (const work of paintings) {
   checkFooter(html);
   assert.ok(sitemap.includes(`<image:loc>${image}</image:loc>`));
   assert.ok(llms.includes(`[${work.title}](${url})`));
-  assert.ok(html.includes('id="artwork-context-title"'));
-  for (const slug of work.related) assert.ok(html.includes(`href="/art/${slug}/"`));
+  assert.doesNotMatch(html, /class="artwork-context"/, `Unexpected artwork context on ${path}`);
   for (const format of Object.keys(work.products)) {
-    assert.ok(html.includes(`href="${path}${format}/"`));
     if (format !== 'cards') assert.ok(guide.includes(`href="${path}${format}/"`));
   }
   assert.ok(Number(meta(html, 'og:image:width')) >= 1200);

@@ -129,10 +129,11 @@ async function noScriptChecks() {
   await page.goto(origin + '/');
   assert.equal(await page.locator('.art-card').count(), 12);
   await page.locator('.art-card').first().click();
-  assert.equal(await page.locator('#art-title').textContent(), paintings[0].title);
-  assert.ok(await page.locator('.artwork-context').isVisible());
-  assert.ok(await page.locator('a[href="/art/standing-tall/prints/"]').isVisible());
-  await page.locator('.artwork-context a[href="/collecting/"]').click();
+  const work = paintings[0];
+  assert.equal(await page.locator('#art-title').textContent(), work.title);
+  assert.equal(await page.locator('#detail .field blockquote').textContent(), work.story);
+  assert.ok(await page.locator(`noscript a[href="https://kimberillo.myshopify.com/products/${work.products.prints.handle}"]`).isVisible());
+  await page.locator('footer a[href="/collecting/"]').click();
   assert.equal(await page.locator('h1').textContent(), 'Collecting Kimberillo art');
   await context.close();
   console.log('PASS: artwork links, product format links, artwork facts and collecting guide without JavaScript.');

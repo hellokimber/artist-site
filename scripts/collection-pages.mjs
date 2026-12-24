@@ -102,27 +102,6 @@ function galleryCard(work) {
           </a></li>`;
 }
 
-function artworkContext(work, published) {
-  const formatLinks = Object.keys(work.products).map(format =>
-    `<li><a href="${artworkPath(work)}${format}/">${formatNames[format]}</a></li>`).join('');
-  const related = work.related.map(slug => {
-    const item = paintings.find(painting => painting.slug === slug);
-    return `<li><a href="${artworkPath(item)}">${escape(item.title)}</a><span>${escape(item.place)}</span></li>`;
-  }).join('');
-  return `<section class="artwork-context" aria-labelledby="artwork-context-title">
-    <div>
-      <h2 id="artwork-context-title">About the artwork</h2>
-      <p>${escape(work.title)} is a plein air oil painting by <a href="/bio/">Kimber Helm</a>, created at ${escape(work.place)}, Alberta, Canada, for the <a href="/#paintings">Rediscovering Home collection</a>.</p>
-      <p class="context-label">Formats to explore</p><ul class="format-links">${formatLinks}</ul>
-      ${published ? '<p><a href="/collecting/">Read the collecting guide</a> for details about prints, originals and shipping.</p>' : ''}
-    </div>
-    <div>
-      <h2>Explore related paintings</h2>
-      <ul class="related-artworks">${related}</ul>
-    </div>
-  </section>`;
-}
-
 function initialFormatOptions(html, work) {
   for (const format of ['prints', 'cards', 'stickers']) {
     if (!work.products[format]) {
@@ -191,7 +170,7 @@ export function collectionPages(template, published = false) {
       .replace('<img id="artwork" alt="">', `<img id="artwork" src="${image}" alt="${escape(imageAlt(work))}">`)
       .replace('<div id="buy-panels"></div>', `<div id="buy-panels"></div><noscript><p>Shop available formats:</p><ul>${directLinks}</ul></noscript>`)
       .replace('<section class="field" aria-label="Behind the painting"></section>',
-        `<section class="field" aria-label="Behind the painting"><blockquote>${escape(work.story)}</blockquote></section>\n${artworkContext(work, published)}`);
+        `<section class="field" aria-label="Behind the painting"><blockquote>${escape(work.story)}</blockquote></section>`);
     artworks[work.slug] = initialFormatOptions(html, work);
   }
   return { collection, artworks, paths: paintings.map(artworkPath) };

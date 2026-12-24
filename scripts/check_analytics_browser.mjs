@@ -137,8 +137,7 @@ async function checkLegacyAndDecline(debug = false) {
     if (debug) {
       assert.equal(first.get('_dbg'), '1');
       // Two actual page views from this isolated QA session. No cart or checkout events.
-      const related = page.locator('.related-artworks a').first();
-      await related.click();
+      await page.goto(origin + '/art/these-are-the-days/' + suffix);
       await waitForViews(page, events, 2);
       for (const entry of viewEvents(events)) console.log(`GA4 QA page_view: ${entry.get('dl')} | ${entry.get('dt')}`);
     }

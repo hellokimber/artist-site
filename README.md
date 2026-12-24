@@ -32,7 +32,7 @@ Run `node scripts/check_storefront.mjs` to verify the generated pages, route ali
 
 ### Search and AI discovery
 
-The public build generates canonical artwork pages, the collecting guide at `/collecting/`, the image-enhanced `/sitemap.xml`, and a compact `/llms.txt` navigation index for tools that support that proposal. The pages include artist attribution, related artwork links, geographic context and descriptive artwork image text. Update the existing catalogue in `docs/collection-artworks.js` when artwork or format information changes. Live product price and availability remain in Shopify.
+The public build generates canonical artwork pages, the collecting guide at `/collecting/`, the image-enhanced `/sitemap.xml`, and a compact `/llms.txt` navigation index for tools that support that proposal. The pages include artist attribution, geographic context and descriptive artwork image text. Update the existing catalogue in `docs/collection-artworks.js` when artwork or format information changes. Live product price and availability remain in Shopify.
 
 `public/robots.txt` allows search and user-directed retrieval, opts out of documented training-specific crawlers, and declares the shared AI training preference. Google-Extended remains explicitly allowed for Gemini grounding as that control combines grounding and training. These are voluntary crawler preferences.
 
