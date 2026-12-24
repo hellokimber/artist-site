@@ -3,6 +3,18 @@
   publish = "dist"
 
 [[redirects]]
+  from = "https://artofkimber.com/*"
+  to = "https://kimberillo.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://artofkimber.com/*"
+  to = "https://kimberillo.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/about.html"
   to = "/bio/"
   status = 301

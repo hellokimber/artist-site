@@ -31,7 +31,7 @@ if (mode === 'portfolio') {
 }
 
 let collectionSource = read('docs/rediscovering-home-wireframe-v2.html');
-if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">', '<div class="social"><a href="/collecting/">Collecting guide</a>');
+if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">', '<div class="social"><a href="/collecting/">collecting guide</a>');
 const footer = collectionSource.match(/<footer class="collection-footer">[\s\S]*?<\/footer>/)[0];
 const entrance = read('launch/entrance.html')
   .replace('</body>', footer + '\n  <script src="/newsletter.js"></script>\n</body>');

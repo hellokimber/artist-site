@@ -28,6 +28,10 @@ export const collectionPolicy = [
 export function createHandler({ entrance, collection, artworks = {}, launched }) {
   return async (request, context) => {
     const url = new URL(request.url);
+    // Netlify's static redirects run after this handler on collection routes.
+    if (url.hostname === 'artofkimber.com') {
+      return Response.redirect('https://kimberillo.com' + url.pathname + url.search, 301);
+    }
     const asset = url.pathname.startsWith('/collection/');
     const artwork = /^\/art\/([^/]+)(?:\/(?:paintings|originals|prints|cards|stickers))?\/?$/.exec(url.pathname);
     const artworkPage = artwork && Object.hasOwn(artworks, artwork[1]) ? artworks[artwork[1]] : undefined;

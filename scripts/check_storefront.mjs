@@ -24,6 +24,12 @@ const get = (handler, path, options) => handler(new Request(origin + path, optio
 const meta = (html, key) => html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)">`))?.[1];
 const canonical = html => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+const checkFooter = html => {
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.ok(footer.includes('href="/collecting/">collecting guide</a>'));
+  assert.ok(footer.includes('>instagram</a>'));
+  assert.ok(footer.includes('>youtube</a>'));
+};
 
 const handler = await build('public');
 assert.equal(paintings.length, 12);
@@ -38,11 +44,13 @@ assert.equal(canonical(home), origin + '/');
 assert.equal(meta(home, 'og:title'), escape(collectionTitle));
 assert.ok(meta(home, 'og:description'));
 assert.equal(schema(home).find(node => node['@type'] === 'ItemList').itemListElement.length, 12);
-assert.ok(home.includes('href="/collecting/"'));
+assert.ok(home.includes('<p>Twelve plein air oil paintings and selected fine art prints created while immersed in nature on location from the Rocky Mountains to the Alberta Foothills.</p>'));
+checkFooter(home);
 assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
 const llms = readFileSync('dist/llms.txt', 'utf8');
 assert.ok(llms.startsWith('# Kimberillo\n'));
 const guide = readFileSync('dist/collecting/index.html', 'utf8');
+checkFooter(guide);
 assert.equal(canonical(guide), origin + '/collecting/');
 assert.ok(guide.includes('Archival fine art prints'));
 assert.ok(guide.includes('href="/contact/"'));
@@ -84,6 +92,7 @@ for (const work of paintings) {
   assert.equal(image, meta(html, 'twitter:image'));
   assert.ok(existsSync('dist/' + new URL(image).pathname.slice(1)));
   assert.equal(meta(html, 'og:image:alt'), escape(work.imageAlt));
+  checkFooter(html);
   assert.ok(sitemap.includes(`<image:loc>${image}</image:loc>`));
   assert.ok(llms.includes(`[${work.title}](${url})`));
   assert.ok(html.includes('id="artwork-context-title"'));

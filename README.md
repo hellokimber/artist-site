@@ -38,6 +38,8 @@ The public build generates canonical artwork pages, the collecting guide at `/co
 
 Submit the canonical sitemap to Google Search Console and Bing Webmaster Tools. The root IndexNow verification file is publicly served for notifying participating search engines when canonical content changes. Submit only the pages that have been added or updated after a deployment.
 
+The former `artofkimber.com` domain redirects to the same paths on `kimberillo.com` with query parameters preserved. Keep the Google Search Console verification file in `public/` so the canonical property stays verified.
+
 ## Content and provenance
 
 See [docs/rebuild-notes.md](docs/rebuild-notes.md). The source Framer archive is an editor snapshot, not a complete published site export. Some artwork assets are limited to 512 pixels. No missing artwork detail has been synthesized.

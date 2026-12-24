@@ -45,3 +45,12 @@ test('early access requires a valid, unexpired pass for the page and assets', as
   assert.equal(await (await open(new Request(origin + '/art/standing-tall/'), context())).text(), 'Standing Tall');
   assert.equal(await (await open(new Request(origin + '/art/not-a-painting/'), context())).text(), 'file');
 });
+
+test('the former domain redirects collection requests with their original path and query', async () => {
+  const handler = createHandler({ entrance: 'gate', collection: 'paintings', launched: true });
+  for (const path of ['/?utm_source=meta&fbclid=a%2Bb', '/index.html?view=framed', '/collection/collection-shop.js']) {
+    const response = await handler(new Request('https://artofkimber.com' + path, { method: 'HEAD' }));
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), 'https://kimberillo.com' + path);
+  }
+});

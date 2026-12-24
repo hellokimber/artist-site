@@ -150,7 +150,7 @@ export function collectionPages(template, published = false) {
   const collection = template.replace(/  <title>.*?<\/title>/, homeMetadata)
     .replace('<ul class="art-grid"></ul>', '<ul class="art-grid">\n' + paintings.map(galleryCard).join('\n') + '\n        </ul>')
     .replace('<h2 class="gallery-head" id="gallery-title">The collection</h2>', `<header class="gallery-head"><h2 id="gallery-title">The collection</h2>
-      <p>Twelve plein air oil paintings by <a href="/bio/">Alberta artist Kimber Helm</a>, created on location from the Rocky Mountains to the foothills. Explore original paintings, fine art prints, greeting cards and selected stickers.${published ? ' <a href="/collecting/">Learn about the different formats.</a>' : ''}</p></header>`)
+      <p>Twelve plein air oil paintings and selected fine art prints created while immersed in nature on location from the Rocky Mountains to the Alberta Foothills.</p></header>`)
     .replace('        <noscript>Please enable JavaScript to browse the paintings.</noscript>\n', '')
     .replace('<h1 id="art-title"></h1>', '<h2 id="art-title"></h2>');
 

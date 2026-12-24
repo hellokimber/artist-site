@@ -60,8 +60,12 @@ def resolve(url):
 
 pages = {}
 for path in ROOT.rglob('*.html'):
+    source = path.read_text()
+    if (path.parent == ROOT and re.fullmatch(r'google[0-9a-f]+\.html', path.name)
+            and source.strip() == f'google-site-verification: {path.name}'):
+        continue
     doc = Document()
-    doc.feed(path.read_text())
+    doc.feed(source)
     pages[path] = doc
 
 for path, doc in pages.items():
