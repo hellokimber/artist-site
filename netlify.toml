@@ -2,7 +2,7 @@
   command = "node scripts/build-site.mjs"
   publish = "dist"
 
-# The function checks the request hostname before the prerender extension runs.
+# Handle former-domain requests even when prerendering rewrites crawler URLs.
 [[edge_functions]]
   function = "former-domain"
   path = "/*"

@@ -56,3 +56,14 @@ test('the former domain redirects requests with their original path and query', 
   assert.equal(redirectFormerDomain(new Request('https://kimberillo.com/')), undefined);
   assert.equal(redirectFormerDomain(new Request('https://artofkimber.com.example.com/')), undefined);
 });
+
+test('crawler redirects recover the original former-domain URL from a prerender rewrite', () => {
+  const rewritten = 'https://artofkimber.com/netlify-prerender-function';
+  const path = '/art/standing-tall/prints/?utm_source=meta&fbclid=a%2Bb';
+  const request = source => new Request(rewritten + '?' + new URLSearchParams({ url: source }));
+  const response = redirectFormerDomain(request('https://artofkimber.com' + path));
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://kimberillo.com' + path);
+  assert.equal(redirectFormerDomain(request('https://example.com' + path)).status, 404);
+  assert.equal(redirectFormerDomain(new Request(rewritten)).status, 404);
+});
