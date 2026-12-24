@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { createHandler } from './access.mjs';
+import redirectFormerDomain from '../netlify/edge-functions/former-domain.js';
 
 test('early access requires a valid, unexpired pass for the page and assets', async t => {
   const origin = 'https://example.com';
@@ -46,11 +47,12 @@ test('early access requires a valid, unexpired pass for the page and assets', as
   assert.equal(await (await open(new Request(origin + '/art/not-a-painting/'), context())).text(), 'file');
 });
 
-test('the former domain redirects collection requests with their original path and query', async () => {
-  const handler = createHandler({ entrance: 'gate', collection: 'paintings', launched: true });
-  for (const path of ['/?utm_source=meta&fbclid=a%2Bb', '/index.html?view=framed', '/collection/collection-shop.js']) {
-    const response = await handler(new Request('https://artofkimber.com' + path, { method: 'HEAD' }));
+test('the former domain redirects requests with their original path and query', () => {
+  for (const path of ['/?utm_source=meta&fbclid=a%2Bb', '/art/standing-tall/prints/?view=framed', '/collection/collection-shop.js', '//example.com/path']) {
+    const response = redirectFormerDomain(new Request('https://artofkimber.com' + path, { method: 'HEAD' }));
     assert.equal(response.status, 301);
     assert.equal(response.headers.get('location'), 'https://kimberillo.com' + path);
   }
+  assert.equal(redirectFormerDomain(new Request('https://kimberillo.com/')), undefined);
+  assert.equal(redirectFormerDomain(new Request('https://artofkimber.com.example.com/')), undefined);
 });
