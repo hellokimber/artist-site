@@ -1,3 +1,5 @@
+import { withAnalyticsPolicy } from './analytics-policy.mjs';
+
 const cookie = '__Host-kimberillo';
 const lifetime = 7 * 86400;
 const bytes = value => new TextEncoder().encode(value);
@@ -26,13 +28,14 @@ export const collectionPolicy = [
 ].join('; ');
 
 export function createHandler({ entrance, collection, artworks = {}, launched }) {
+  const policy = launched ? withAnalyticsPolicy(collectionPolicy) : collectionPolicy;
   return async (request, context) => {
     const url = new URL(request.url);
     const asset = url.pathname.startsWith('/collection/');
     const artwork = /^\/art\/([^/]+)(?:\/(?:paintings|originals|prints|cards|stickers))?\/?$/.exec(url.pathname);
     const artworkPage = artwork && Object.hasOwn(artworks, artwork[1]) ? artworks[artwork[1]] : undefined;
     const headers = new Headers({ 'Cache-Control': 'private, no-store', 'Content-Type': 'text/html; charset=utf-8',
-      'Content-Security-Policy': collectionPolicy, 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+      'Content-Security-Policy': policy, 'Referrer-Policy': 'strict-origin-when-cross-origin' });
     const respond = (html, status = 200) => new Response(request.method === 'HEAD' ? null : html, { headers, status });
     if (url.pathname.startsWith('/art/') && !artworkPage) return context.next();
     const show = () => asset ? context.next() : respond(artworkPage ?? collection);

@@ -2,6 +2,7 @@ import { readdirSync, renameSync, cpSync, mkdirSync, readFileSync, rmSync, write
 import { collectionPages } from './collection-pages.mjs';
 import { collectingPage, enrichExistingPage, llmsIndex, publicSitemap } from './site-discovery.mjs';
 import { collectionPolicy } from '../launch/access.mjs';
+import { withAnalyticsPolicy } from '../launch/analytics-policy.mjs';
 
 const mode = process.env.COLLECTION_MODE || 'portfolio';
 if (!['portfolio', 'early', 'public'].includes(mode)) throw Error('Invalid COLLECTION_MODE');
@@ -10,14 +11,27 @@ const read = path => readFileSync(path, 'utf8');
 const write = (path, data) => writeFileSync('dist/' + path, data);
 const staticPolicy = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://app.kit.com; form-action 'self' https://app.kit.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 const policyRule = (path, policy) => `${path}\n  Content-Security-Policy: ${policy}\n`;
+const consentPanel = mode === 'public' ? read('launch/analytics-consent.html') : '';
+const analyticsFooterLinks = '<a href="/privacy/">privacy</a>\n        <button type="button" class="analytics-choices" data-analytics-choices hidden>analytics choices</button>';
+
+function withAnalytics(html, measurePage = true) {
+  const attribute = measurePage ? ' data-measure-page' : '';
+  return html.replace('</head>', `  <link rel="stylesheet" href="/analytics.css">\n  <script src="/analytics.js" defer${attribute}></script>\n</head>`)
+    .replace('</body>', consentPanel + '</body>');
+}
 rmSync('dist', { recursive: true, force: true });
 rmSync(edge, { force: true });
 cpSync('public', 'dist', { recursive: true });
 // Netlify applies the last matching CSP header. In the public build use
 // distinct route rules, leaving the more restrictive static policy intact.
 write('_headers', mode === 'public'
-  ? ['/', '/index', '/index.html', '/bio', '/bio/*', '/contact', '/contact/*', '/portfolio', '/portfolio/*', '/collecting', '/collecting/*', '/404.html', '/assets/*', '/collection/*']
-    .map(path => policyRule(path, staticPolicy)).join('\n') + '\n' + policyRule('/art/*', collectionPolicy)
+  ? [
+    ...['/', '/index', '/index.html', '/contact', '/contact/*', '/privacy', '/privacy/*', '/404.html', '/assets/*', '/collection/*']
+      .map(path => policyRule(path, staticPolicy)),
+    ...['/bio', '/bio/*', '/portfolio', '/portfolio/*', '/collecting', '/collecting/*']
+      .map(path => policyRule(path, withAnalyticsPolicy(staticPolicy))),
+    policyRule('/art/*', withAnalyticsPolicy(collectionPolicy))
+  ].join('\n')
   : policyRule('/*', staticPolicy));
 const collectionAssets = readdirSync('dist/assets').filter(name => name.startsWith('rediscovering-home-'));
 if (mode === 'portfolio') {
@@ -31,7 +45,8 @@ if (mode === 'portfolio') {
 }
 
 let collectionSource = read('docs/rediscovering-home-wireframe-v2.html');
-if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">', '<div class="social"><a href="/collecting/">collecting guide</a>');
+if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">',
+  `<div class="social"><a href="/collecting/">collecting guide</a>\n        ${analyticsFooterLinks}`);
 const footer = collectionSource.match(/<footer class="collection-footer">[\s\S]*?<\/footer>/)[0];
 const entrance = read('launch/entrance.html')
   .replace('</body>', footer + '\n  <script src="/newsletter.js"></script>\n</body>');
@@ -54,7 +69,9 @@ for (const page of ['bio', 'contact', 'portfolio', '404']) {
       .replace('Kimberillo shop', 'collection')
       .replace('<meta name="robots" content="noindex,nofollow">', '');
   }
-  write(output, enrichExistingPage(html.replace(/<footer[\s\S]*?<\/footer>/, footer), page));
+  html = enrichExistingPage(html.replace(/<footer[\s\S]*?<\/footer>/, footer), page);
+  if (mode === 'public' && page !== '404') html = withAnalytics(html, page !== 'contact');
+  write(output, html);
 }
 
 // Keep the collection HTML out of static hosting, including index.html aliases.
@@ -88,18 +105,22 @@ if (mode === 'public') {
     for (const format of ['', 'paintings', 'originals', 'prints', 'cards', 'stickers']) {
       const path = ['art', slug, format].filter(Boolean).join('/');
       mkdirSync('dist/' + path, { recursive: true });
-      write(path + '/index.html', html);
+      write(path + '/index.html', withAnalytics(html));
     }
   }
   mkdirSync('dist/collecting', { recursive: true });
   const header = entrance.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
-  write('collecting/index.html', collectingPage(header, footer));
+  write('collecting/index.html', withAnalytics(collectingPage(header, footer)));
+  mkdirSync('dist/privacy', { recursive: true });
+  write('privacy/index.html', withAnalytics(read('launch/privacy.html')
+    .replace('<!-- site header -->', header)
+    .replace('<!-- site footer -->', footer), false));
   write('sitemap.xml', publicSitemap());
   write('llms.txt', llmsIndex());
 }
 mkdirSync('netlify/edge-functions', { recursive: true });
 const paths = ['/', '/index', '/index.html', '/collection/*'];
-const pages = { entrance, collection: generated.collection, launched: mode === 'public' };
+const pages = { entrance, collection: mode === 'public' ? withAnalytics(generated.collection) : generated.collection, launched: mode === 'public' };
 if (mode === 'early') {
   paths.push('/art/*');
   pages.artworks = generated.artworks;

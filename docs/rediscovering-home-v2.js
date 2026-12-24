@@ -238,6 +238,7 @@ function renderPage(event) {
   const fragmentQuery = queryIndex === -1 ? '' : fragment.slice(queryIndex + 1);
   const legacy = route === 'art' && paintings.find(item => item.slug === slug);
   if (storefront && legacy && gallery) {
+    document.documentElement.setAttribute('data-analytics-redirect', '');
     location.replace(artworkUrl(legacy, source, fragmentQuery));
     return;
   }
