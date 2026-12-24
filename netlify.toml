@@ -2,12 +2,10 @@
   command = "node scripts/build-site.mjs"
   publish = "dist"
 
-# Run on the former host before the prerender extension rewrites crawler requests.
+# The function checks the request hostname before the prerender extension runs.
 [[edge_functions]]
   function = "former-domain"
   path = "/*"
-  [edge_functions.header]
-    host = '^artofkimber\.com(?::[0-9]+)?$'
 
 [[redirects]]
   from = "https://artofkimber.com/*"
