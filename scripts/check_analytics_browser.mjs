@@ -78,7 +78,7 @@ async function openPrivacyChoices(page) {
   assert.equal(await footer.locator('[data-analytics-choices]').count(), 0);
   await footer.getByRole('link', { name: 'privacy', exact: true }).click();
   await page.waitForURL(origin + '/privacy/');
-  await page.locator('main [data-analytics-choices]').click();
+  await page.locator('main p').getByRole('button', { name: 'change your analytics choice', exact: true }).click();
   assert.ok(await page.locator(consent).isVisible());
 }
 
