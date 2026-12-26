@@ -12,7 +12,6 @@ const write = (path, data) => writeFileSync('dist/' + path, data);
 const staticPolicy = "default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://app.kit.com; form-action 'self' https://app.kit.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 const policyRule = (path, policy) => `${path}\n  Content-Security-Policy: ${policy}\n`;
 const consentPanel = mode === 'public' ? read('launch/analytics-consent.html') : '';
-const analyticsFooterLinks = '<a href="/privacy/">privacy</a>\n        <button type="button" class="analytics-choices" data-analytics-choices hidden>analytics choices</button>';
 
 function withAnalytics(html, measurePage = true) {
   const attribute = measurePage ? ' data-measure-page' : '';
@@ -46,7 +45,7 @@ if (mode === 'portfolio') {
 
 let collectionSource = read('docs/rediscovering-home-wireframe-v2.html');
 if (mode === 'public') collectionSource = collectionSource.replace('<div class="social">',
-  `<div class="social"><a href="/collecting/">collecting guide</a>\n        ${analyticsFooterLinks}`);
+  '<div class="social"><a href="/collecting/">collecting guide</a>\n        <a href="/privacy/">privacy</a>');
 const footer = collectionSource.match(/<footer class="collection-footer">[\s\S]*?<\/footer>/)[0];
 const entrance = read('launch/entrance.html')
   .replace('</body>', footer + '\n  <script src="/newsletter.js"></script>\n</body>');

@@ -28,8 +28,6 @@
 }
 .analytics-consent-actions button:hover { background: #eae2f5; }
 .site-footer .social { flex-wrap: wrap; }
-.site-footer .analytics-choices { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.site-footer .analytics-choices:hover { text-decoration: underline; }
 .analytics-consent-actions button:focus-visible, [data-analytics-choices]:focus-visible { outline: 3px solid #504078; outline-offset: 3px; }
 .analytics-privacy { max-width: 960px; padding-block: clamp(32px, 7vw, 80px); }
 .analytics-privacy h1 { margin-bottom: 16px; }

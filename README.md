@@ -42,7 +42,7 @@ The former `artofkimber.com` domain redirects to the same paths on `kimberillo.c
 
 ### Website analytics
 
-The production site uses the GA4 Google tag on public browsing pages after visitors explicitly allow analytics. The privacy page and footer link let visitors change their choice. The tag receives one manual `page_view` per displayed page, a filtered URL, the title, and referral or allowed campaign labels. Legacy hashes resolve before the tag can measure an artwork visit. Keep Enhanced Measurement disabled in the GA4 web stream so Google does not add browser-history views or automatically capture link and interaction URLs. Shopify checkout and purchase events require separate Shopify-side verification.
+The production site uses the GA4 Google tag on public browsing pages after visitors explicitly allow analytics. Visitors can follow the Privacy link in the footer to change their choice. The tag receives one manual `page_view` per displayed page, a filtered URL, the title, and referral or allowed campaign labels. Legacy hashes resolve before the tag can measure an artwork visit. Keep Enhanced Measurement disabled in the GA4 web stream so Google does not add browser-history views or automatically capture link and interaction URLs. Shopify checkout and purchase events require separate Shopify-side verification.
 
 After `node scripts/check_storefront.mjs`, run `node scripts/check_analytics_browser.mjs` with Playwright and Chromium available. This uses the real Google tag and intercepts measurement requests. Set `CHECK_LIVE_ANALYTICS=1` to check production. Set `SEND_ANALYTICS_TEST=1` with the production check only when two labelled QA page views should actually reach DebugView.
 

@@ -27,6 +27,8 @@ const schema = html => JSON.parse(html.match(/<script type="application\/ld\+jso
 const checkFooter = html => {
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   assert.ok(footer.includes('href="/collecting/">collecting guide</a>'));
+  assert.ok(footer.includes('href="/privacy/">privacy</a>'));
+  assert.doesNotMatch(footer, /data-analytics-choices/);
   assert.ok(footer.includes('>instagram</a>'));
   assert.ok(footer.includes('>youtube</a>'));
 };
@@ -50,7 +52,10 @@ assert.ok(home.includes('<script src="/analytics.js" defer data-measure-page></s
 assert.ok(home.includes('aria-labelledby="analytics-consent-title" data-nosnippet hidden'));
 assert.ok(!home.includes('src="https://www.googletagmanager.com/'));
 assert.ok(artworkPolicy.includes('https://www.googletagmanager.com'));
-assert.ok(readFileSync('dist/privacy/index.html', 'utf8').includes('<script src="/analytics.js" defer></script>'));
+const privacy = readFileSync('dist/privacy/index.html', 'utf8');
+checkFooter(privacy);
+assert.match(privacy, /<main\b[\s\S]*?data-analytics-choices[\s\S]*?<\/main>/);
+assert.ok(privacy.includes('<script src="/analytics.js" defer></script>'));
 assert.ok(!readFileSync('dist/contact/index.html', 'utf8').includes('data-measure-page'));
 assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
 const llms = readFileSync('dist/llms.txt', 'utf8');

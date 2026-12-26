@@ -73,6 +73,15 @@ const waitForViews = async (page, events, count) => {
 const campaign = 'utm_source=kimberillo_qa&utm_medium=analytics_test&utm_campaign=ga4_setup_verification';
 const sensitive = 'email=private%40example.invalid&token=private-secret-value&fbclid=private-click-id&gclid=private-google-click&dclid=private-display-click&wbraid=private-braid-click';
 
+async function openPrivacyChoices(page) {
+  const footer = page.locator('footer');
+  assert.equal(await footer.locator('[data-analytics-choices]').count(), 0);
+  await footer.getByRole('link', { name: 'privacy', exact: true }).click();
+  await page.waitForURL(origin + '/privacy/');
+  await page.locator('main [data-analytics-choices]').click();
+  assert.ok(await page.locator(consent).isVisible());
+}
+
 async function checkAcceptAndWithdraw(viewport) {
   const { context, page, requests, events } = await testContext(viewport);
   try {
@@ -100,11 +109,11 @@ async function checkAcceptAndWithdraw(viewport) {
       const payload = request.url() + (request.postData() || '');
       assert.doesNotMatch(payload, /private|example\.invalid|fbclid|[?&](?:gclid|dclid|wbraid)=/i);
     }
-    await page.locator('footer [data-analytics-choices]').click();
+    const beforePrivacy = requests.length;
+    await openPrivacyChoices(page);
     await page.getByRole('button', { name: 'Decline analytics', exact: true }).click();
-    const afterRevocation = requests.length;
     await page.goto(origin + '/bio/');
-    assert.equal(requests.length, afterRevocation);
+    assert.equal(requests.length, beforePrivacy);
     assert.ok(!(await context.cookies()).some(cookie => cookie.name.startsWith('_ga')));
     assert.equal(viewEvents(events).length, 2);
     console.log(`PASS ${viewport.width}px: opt-in, two views with safe attribution, sensitive parameters omitted and withdrawal persists.`);
@@ -128,9 +137,14 @@ async function checkLegacyAndDecline(debug = false) {
       await page.goto(origin + '/' + suffix + '#art/standing-tall/paintings');
       await page.waitForURL(origin + '/art/standing-tall/' + suffix);
       assert.equal(requests.length, 0);
-      await page.locator('footer [data-analytics-choices]').click();
+      await openPrivacyChoices(page);
     }
     await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
+    if (!debug) {
+      assert.equal(requests.length, 0);
+      await page.goBack();
+      await page.waitForURL(origin + '/art/standing-tall/' + suffix);
+    }
     await waitForViews(page, events, 1);
     const first = viewEvents(events)[0];
     assert.equal(first.get('dl'), origin + '/art/standing-tall/?' + (debug ? campaign : 'utm_source=meta&utm_medium=social'));
