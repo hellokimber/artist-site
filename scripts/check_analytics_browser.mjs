@@ -78,7 +78,15 @@ async function openPrivacyChoices(page) {
   assert.equal(await footer.locator('[data-analytics-choices]').count(), 0);
   await footer.getByRole('link', { name: 'privacy', exact: true }).click();
   await page.waitForURL(origin + '/privacy/');
-  await page.locator('main p').getByRole('button', { name: 'change your analytics choice', exact: true }).click();
+  const link = page.locator('main p').getByRole('link', { name: 'change your analytics choice', exact: true });
+  const policyLink = page.getByRole('link', { name: 'privacy policy', exact: true });
+  const textStyle = element => {
+    const { display, font, color, textDecorationLine, textUnderlineOffset } = getComputedStyle(element);
+    return { display, font, color, textDecorationLine, textUnderlineOffset };
+  };
+  assert.deepEqual(await link.evaluate(textStyle), await policyLink.evaluate(textStyle));
+  await link.click();
+  assert.equal(page.url(), origin + '/privacy/');
   assert.ok(await page.locator(consent).isVisible());
 }
 

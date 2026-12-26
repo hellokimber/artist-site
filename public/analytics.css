@@ -28,21 +28,9 @@
 }
 .analytics-consent-actions button:hover { background: #eae2f5; }
 .site-footer .social { flex-wrap: wrap; }
-.analytics-consent-actions button:focus-visible, [data-analytics-choices]:focus-visible { outline: 3px solid #504078; outline-offset: 3px; }
+.analytics-consent-actions button:focus-visible { outline: 3px solid #504078; outline-offset: 3px; }
 .analytics-privacy { max-width: 960px; padding-block: clamp(32px, 7vw, 80px); }
 .analytics-privacy h1 { margin-bottom: 16px; }
 .analytics-privacy h2 { margin-block: 28px 12px; font-size: 26px; }
 .analytics-privacy p { max-width: 68ch; }
 .analytics-privacy span:has(> [data-analytics-choices][hidden]) { display: none; }
-.analytics-privacy [data-analytics-choices] {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-  cursor: pointer;
-}
-.analytics-privacy [data-analytics-choices]:hover { text-decoration-thickness: 2px; }

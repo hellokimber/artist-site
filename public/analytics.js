@@ -8,7 +8,7 @@
   if (!banner || document.documentElement.hasAttribute('data-analytics-redirect')) return;
 
   const canMeasure = location.origin === 'https://kimberillo.com' && pageScript.hasAttribute('data-measure-page');
-  const choiceButtons = [...document.querySelectorAll('[data-analytics-choices]')];
+  const choiceLinks = document.querySelectorAll('[data-analytics-choices]');
   let preference = readPreference();
   let trigger;
   let gtag;
@@ -116,15 +116,18 @@
     }
   }
 
-  function showChoices(button) {
-    trigger = button;
+  function showChoices(link) {
+    trigger = link;
     banner.hidden = false;
     banner.querySelector('h2').focus();
   }
 
-  for (const button of choiceButtons) {
-    button.hidden = false;
-    button.addEventListener('click', () => showChoices(button));
+  for (const link of choiceLinks) {
+    link.hidden = false;
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      showChoices(link);
+    });
   }
   for (const button of banner.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => {
